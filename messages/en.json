@@ -737,5 +737,69 @@
   "offline": {
     "title": "You're offline",
     "description": "This page hasn't been opened on this device yet. Connect to the internet and try again — pages you've visited work offline."
+  },
+  "landing": {
+    "meta": {
+      "title": "NextForma — your next form",
+      "description": "Workout programs, a training calendar and progress tracking that work offline."
+    },
+    "header": {
+      "login": "Log in",
+      "register": "Sign up"
+    },
+    "hero": {
+      "title": "Train with a plan. See your progress.",
+      "subtitle": "Programs, a weekly schedule and every set logged — even without a connection in the gym.",
+      "primary": "Create a free account",
+      "secondary": "Open the app"
+    },
+    "features": {
+      "title": "What's inside",
+      "workouts": {
+        "title": "Workout logging",
+        "description": "Log sets, weights and reps in a couple of taps, online or offline."
+      },
+      "schedule": {
+        "title": "Weekly schedule",
+        "description": "Plan routines for each day and see what's next."
+      },
+      "progress": {
+        "title": "Progress and records",
+        "description": "Volume, personal records and body measurements over time."
+      },
+      "ai": {
+        "title": "AI coach",
+        "description": "Generate routines and schedules for your goals and equipment."
+      }
+    },
+    "demo": {
+      "label": "Example workout in NextForma: sets are logged, the worked muscles light up and the heaviest set becomes a new record.",
+      "workout": "Workout",
+      "exercises": {
+        "bench": "Bench press",
+        "squat": "Back squat"
+      },
+      "setsDone": "{done} of {total} sets",
+      "reps": "reps",
+      "record": "New record: {weight} {unit}"
+    }
+  },
+  "admin": {
+    "meta": {
+      "title": "Admin"
+    },
+    "title": "Admin panel",
+    "subtitle": "Coming soon: exercise catalog, users and subscriptions, AI usage.",
+    "sections": {
+      "catalog": "Exercise catalog",
+      "users": "Users and subscriptions",
+      "ai": "AI usage"
+    },
+    "soon": "Coming soon",
+    "checking": "Checking access…",
+    "signInRequired": "Sign in with an admin account to continue.",
+    "signIn": "Sign in",
+    "forbidden": "This account doesn't have access to the admin panel.",
+    "backToApp": "Back to the app"
   }
 }
