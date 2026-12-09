@@ -237,7 +237,14 @@
       "empty": "Нічого не знайдено",
       "useCustom": "Використати «{value}»",
       "loading": "Завантаження...",
-      "add": "Додати"
+      "add": "Додати",
+      "placeholder": "Оберіть..."
+    },
+    "input": {
+      "showPassword": "Показати пароль"
+    },
+    "modal": {
+      "close": "Закрити"
     }
   },
   "home": {
@@ -681,7 +688,13 @@
         "weightRecord": "Рекорд по вазі",
         "remove": "Прибрати",
         "addSet": "Підхід",
-        "removeSet": "Підхід"
+        "removeSet": "Підхід",
+        "setLabel": "Підхід {number}",
+        "decreaseWeight": "Зменшити вагу",
+        "increaseWeight": "Збільшити вагу",
+        "decreaseReps": "Зменшити повторення",
+        "increaseReps": "Збільшити повторення",
+        "completeSet": "Завершити підхід"
       },
       "search": {
         "placeholder": "Виберіть або введіть нову назву",

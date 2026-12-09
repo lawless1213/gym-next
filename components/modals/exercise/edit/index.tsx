@@ -19,6 +19,7 @@ import { ExerciseFormData, exerciseSchema } from "@/lib/schemas";
 import MuscleSchema from "@/components/shared/MuscleSchema";
 import { getLocalizedText, type Locale } from "@/types/common";
 import { queryKeys } from "@/lib/queryKeys";
+import { parseMuscleGroups } from "@/lib/domain/muscleGroups";
 
 export function ExerciseEditModal() {
   const tComponents = useTranslations("components");
@@ -51,9 +52,7 @@ export function ExerciseEditModal() {
       photo: exercise.imageUrl ?? undefined,
       title: getLocalizedText(exercise.name, locale),
       description: getLocalizedText(exercise.description, locale),
-      groups: exercise.muscleGroup
-        ? (exercise.muscleGroup.split(", ").filter(Boolean) as (typeof MUSCLE_GROUPS)[number][])
-        : [],
+      groups: parseMuscleGroups(exercise.muscleGroup),
     });
   }, [exercise, locale, reset]);
 

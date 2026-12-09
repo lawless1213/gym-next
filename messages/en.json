@@ -237,7 +237,14 @@
       "empty": "Nothing found",
       "useCustom": "Use “{value}”",
       "loading": "Loading...",
-      "add": "Add"
+      "add": "Add",
+      "placeholder": "Select..."
+    },
+    "input": {
+      "showPassword": "Show password"
+    },
+    "modal": {
+      "close": "Close"
     }
   },
   "home": {
@@ -681,7 +688,13 @@
         "weightRecord": "Record weight",
         "remove": "Remove",
         "addSet": "Set",
-        "removeSet": "Set"
+        "removeSet": "Set",
+        "setLabel": "Set {number}",
+        "decreaseWeight": "Decrease weight",
+        "increaseWeight": "Increase weight",
+        "decreaseReps": "Decrease reps",
+        "increaseReps": "Increase reps",
+        "completeSet": "Complete set"
       },
       "search": {
         "placeholder": "Choose or input name",

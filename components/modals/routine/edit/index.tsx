@@ -16,9 +16,9 @@ import { useRoutineEditModal } from "@/hooks/useModals/useRoutineEditModal";
 import { ExerciseCard } from "@/components/shared/cards/ExerciseCard";
 import { useLocale, useTranslations } from "next-intl";
 import { RoutineFormData, routineSchema } from "@/lib/schemas/routine.schema";
-import { MUSCLE_GROUPS } from "@/data/exercise";
 import { getLocalizedText, type Locale } from "@/types/common";
 import { queryKeys } from "@/lib/queryKeys";
+import { parseMuscleGroups } from "@/lib/domain/muscleGroups";
 
 const colors = ["#CCFF00", "#2563EB", "#F97316", "#EF4444", "#8B5CF6", "#10B981"];
 
@@ -164,9 +164,7 @@ export function RoutineEditModal() {
 
               <div className="space-y-2">
                 {fields.map((field, index) => {
-                  const groups = field.muscleGroup
-                    ? (field.muscleGroup.split(", ").filter(Boolean) as (typeof MUSCLE_GROUPS)[number][])
-                    : [];
+                  const groups = parseMuscleGroups(field.muscleGroup);
 
                   return (
                     <div
