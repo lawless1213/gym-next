@@ -15,7 +15,8 @@
     "emulators": "firebase emulators:start --project demo-gym-next",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "admin:set": "node --env-file=.env.local scripts/set-admin.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.12.0",
