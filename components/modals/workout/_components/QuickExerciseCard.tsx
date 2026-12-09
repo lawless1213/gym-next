@@ -17,6 +17,7 @@ import { SetInput } from "./SetInput";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { getLocalizedText, type Locale } from "@/types/common";
+import { parseMuscleGroups } from "@/lib/domain/muscleGroups";
 
 interface QuickExerciseCardProps {
   workoutExercise: QuickWorkoutExercise;
@@ -36,6 +37,7 @@ export function QuickExerciseCard({
   onRemoveExercise,
 }: QuickExerciseCardProps) {
   const t = useTranslations("workout.modal.exercise");
+  const tGroups = useTranslations("components.muscleGroups");
   const locale = useLocale() as Locale;
   const [expanded, setExpanded] = useState(true);
   const { name, muscleGroup, sets } = workoutExercise;
@@ -73,7 +75,11 @@ export function QuickExerciseCard({
           <div className="flex items-center gap-2">
             <h3 className="flex-1 text-center font-semibold text-foreground">{displayName}</h3>
           </div>
-          <p className="text-sm text-muted-foreground">{muscleGroup}</p>
+          <p className="text-sm text-muted-foreground">
+            {parseMuscleGroups(muscleGroup)
+              .map((group) => tGroups(group))
+              .join(", ")}
+          </p>
           <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-secondary">
             <div
               className="h-full rounded-full bg-primary transition-all duration-300"

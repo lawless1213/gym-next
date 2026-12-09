@@ -15,9 +15,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import MuscleSchema from "@/components/shared/MuscleSchema";
-import { MUSCLE_GROUPS } from "@/data/exercise";
 import { getLocalizedText, type Locale } from "@/types/common";
 import { queryKeys } from "@/lib/queryKeys";
+import { parseMuscleGroups } from "@/lib/domain/muscleGroups";
 
 interface ExerciseListItemProps {
   exercise: Exercise;
@@ -156,11 +156,7 @@ export function ExerciseListItem({ exercise, isOpen, onToggle }: ExerciseListIte
               <MuscleSchema
                 size="sm"
                 clickable={false}
-                selectedMuscles={
-                  exercise.muscleGroup
-                    ? (exercise.muscleGroup.split(",").filter(Boolean) as (typeof MUSCLE_GROUPS)[number][])
-                    : []
-                }
+                selectedMuscles={parseMuscleGroups(exercise.muscleGroup)}
               />
             </div>
           </motion.div>

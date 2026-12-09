@@ -8,6 +8,7 @@ import type { ReactNode, MouseEventHandler } from "react";
 import { Exercise } from "@/types";
 import { motion } from "motion/react";
 import type { Locale } from "@/types/common";
+import { parseMuscleGroups } from "@/lib/domain/muscleGroups";
 
 export type ExerciseCardData = Pick<Exercise, "name" | "muscleGroup" | "description"> &
   Partial<Pick<Exercise, "imageUrl" | "isCustom">>;
@@ -86,8 +87,8 @@ export function ExerciseCard({
           )}
         </div>
         <div className="flex gap-2 truncate text-sm text-muted-foreground">
-          {exercise.muscleGroup.split(",").map((group) => (
-            <span key={group}>{tGroups(group.trim().toLowerCase())}</span>
+          {parseMuscleGroups(exercise.muscleGroup).map((group) => (
+            <span key={group}>{tGroups(group)}</span>
           ))}
         </div>
       </div>
