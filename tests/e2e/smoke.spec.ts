@@ -24,10 +24,14 @@ test("login → workout → history → stats", async ({ page }) => {
 
   // Workout: complete one set and finish.
   await expect(page.getByText(E2E_EXERCISE_NAME).first()).toBeVisible();
-  // "Complete set" is enabled only when both weight and reps are > 0.
-  await page.getByRole("button", { name: "Increase weight" }).first().click();
-  await page.getByRole("button", { name: "Increase reps" }).first().click();
-  await page.getByRole("button", { name: "Complete set" }).first().click();
+  // "Complete set" needs reps > 0; weight may be 0 (bodyweight). A comma decimal must survive typing.
+  const firstSet = page.getByRole("group", { name: "Set 1" }).first();
+  await expect(firstSet.getByRole("button", { name: "Complete set" })).toBeDisabled();
+  await firstSet.getByLabel("Weight").fill("62,5");
+  await firstSet.getByRole("button", { name: "Increase reps" }).click();
+  await firstSet.getByLabel("Weight").blur();
+  await expect(firstSet.getByLabel("Weight")).toHaveValue("62.5");
+  await firstSet.getByRole("button", { name: "Complete set" }).click();
   await page.getByRole("button", { name: /Finish Workout/ }).click();
   await page.getByRole("button", { name: "Yes" }).click();
 

@@ -681,7 +681,13 @@
         "weightRecord": "Рекорд по вазі",
         "remove": "Прибрати",
         "addSet": "Підхід",
-        "removeSet": "Підхід"
+        "removeSet": "Підхід",
+        "setLabel": "Підхід {number}",
+        "decreaseWeight": "Зменшити вагу",
+        "increaseWeight": "Збільшити вагу",
+        "decreaseReps": "Зменшити повторення",
+        "increaseReps": "Збільшити повторення",
+        "completeSet": "Завершити підхід"
       },
       "search": {
         "placeholder": "Виберіть або введіть нову назву",
