@@ -22,37 +22,70 @@ interface TabsProps<T extends string> {
 }
 
 export function Tabs<T extends string>({ items, activeTab, onChange, children, tabsClasses }: TabsProps<T>) {
-  const layoutId = React.useId();
+  const baseId = React.useId();
+  const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const tabId = (id: string) => `${baseId}-tab-${id}`;
+  const panelId = `${baseId}-panel`;
+  // Keep one tab focusable even if activeTab matches no item.
+  const focusableId = items.some((item) => item.id === activeTab) ? activeTab : items[0]?.id;
+
+  // WAI-ARIA tabs with automatic activation: arrows/Home/End move focus and select.
+  const handleKeyDown = (event: React.KeyboardEvent, index: number) => {
+    const count = items.length;
+    const targets: Record<string, number> = {
+      ArrowRight: (index + 1) % count,
+      ArrowLeft: (index - 1 + count) % count,
+      Home: 0,
+      End: count - 1,
+    };
+    const next = targets[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabRefs.current[next]?.focus();
+    onChange(items[next].id as T);
+  };
 
   return (
     <>
-      <div className={cn("relative flex gap-2 rounded-xl bg-secondary p-1 md:gap-4", tabsClasses)}>
-        {items.map((item) => {
+      <div
+        role="tablist"
+        className={cn("relative flex gap-2 rounded-xl bg-secondary p-1 md:gap-4", tabsClasses)}>
+        {items.map((item, index) => {
           const isActive = activeTab === item.id;
           return (
             <Button
               variant="link"
               key={item.id}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
+              type="button"
+              role="tab"
+              id={tabId(item.id)}
+              aria-selected={isActive}
+              aria-controls={panelId}
+              tabIndex={item.id === focusableId ? 0 : -1}
               onClick={() => onChange(item.id as T)}
+              onKeyDown={(event) => handleKeyDown(event, index)}
               className={cn(
                 "relative z-10 h-auto flex-1 hover:no-underline max-sm:flex-col",
                 isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground",
               )}>
               {isActive && (
                 <motion.div
-                  layoutId={layoutId}
+                  layoutId={baseId}
                   className="absolute inset-0 rounded-lg bg-card shadow-sm"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
                 />
               )}
-              {item.icon && <span className="z-20">{item.icon}</span>}
-              <span
-                className={cn(
-                  "z-20",
-                  // (items.length > 2 && item.icon) && "hidden sm:block"
-                )}>
-                {item.label}
-              </span>
+              {item.icon && (
+                <span
+                  aria-hidden
+                  className="z-20">
+                  {item.icon}
+                </span>
+              )}
+              <span className="z-20">{item.label}</span>
             </Button>
           );
         })}
@@ -62,6 +95,9 @@ export function Tabs<T extends string>({ items, activeTab, onChange, children, t
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
+            role="tabpanel"
+            id={panelId}
+            aria-labelledby={tabId(activeTab)}
             className="flex h-full flex-col gap-3"
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}

@@ -237,7 +237,14 @@
       "empty": "Nothing found",
       "useCustom": "Use “{value}”",
       "loading": "Loading...",
-      "add": "Add"
+      "add": "Add",
+      "placeholder": "Select..."
+    },
+    "input": {
+      "showPassword": "Show password"
+    },
+    "modal": {
+      "close": "Close"
     }
   },
   "home": {

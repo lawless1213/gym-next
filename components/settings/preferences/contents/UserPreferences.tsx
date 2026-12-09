@@ -59,6 +59,7 @@ export default function UserPreferences() {
             <Select
               input={{
                 id: item.title,
+                ariaLabel: t(`${item.title}.title`),
                 searchable: false,
                 value: item.value,
                 onChange: item.onchange,

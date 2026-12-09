@@ -1,5 +1,5 @@
+import { useId } from "react";
 import { Button } from "../../Button";
-import { Label } from "../Label";
 
 export function ChipGroup<T extends string>({
   items,
@@ -18,9 +18,18 @@ export function ChipGroup<T extends string>({
   id?: string;
   formatLabel?: (item: T) => string;
 }) {
+  const generatedId = useId();
+  const groupId = id ?? generatedId;
+  const errorId = `${groupId}-error`;
+
+  // A group of checkboxes: <fieldset> + <legend> names the group for screen readers.
   return (
-    <div className="space-y-1.5">
-      {label && <Label label={{ text: label, for: id || "select" }} />}
+    <fieldset
+      id={groupId}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? errorId : undefined}
+      className="min-w-0 space-y-1.5">
+      {label && <legend className="mb-2 block text-sm font-medium text-foreground">{label}</legend>}
       <div className="flex flex-wrap gap-2">
         {items.map((item) => {
           const checked = value.includes(item);
@@ -37,7 +46,13 @@ export function ChipGroup<T extends string>({
           );
         })}
       </div>
-      {error && <p className="text-sm text-red-500">{error}</p>}
-    </div>
+      {error && (
+        <p
+          id={errorId}
+          className="text-sm text-red-500">
+          {error}
+        </p>
+      )}
+    </fieldset>
   );
 }

@@ -45,6 +45,7 @@ export default function Appearance() {
           <Select
             input={{
               id: "theme",
+              ariaLabel: t("theme.title"),
               searchable: false,
               value: theme,
               onChange: (value) => setTheme(value as AppTheme),
@@ -61,6 +62,7 @@ export default function Appearance() {
           <Select
             input={{
               id: "language",
+              ariaLabel: t("language.title"),
               searchable: false,
               value: locale,
               onChange: handleLanguageChange,
