@@ -26,11 +26,13 @@ test("login → workout → history → stats", async ({ page }) => {
   await expect(page.getByText(E2E_EXERCISE_NAME).first()).toBeVisible();
   // "Complete set" needs reps > 0; weight may be 0 (bodyweight). A comma decimal must survive typing.
   const firstSet = page.getByRole("group", { name: "Set 1" }).first();
+  // Role, not getByLabel: label matching is by substring and would also hit "Increase weight"/"Decrease weight".
+  const weight = firstSet.getByRole("textbox", { name: "Weight" });
   await expect(firstSet.getByRole("button", { name: "Complete set" })).toBeDisabled();
-  await firstSet.getByLabel("Weight").fill("62,5");
+  await weight.fill("62,5");
   await firstSet.getByRole("button", { name: "Increase reps" }).click();
-  await firstSet.getByLabel("Weight").blur();
-  await expect(firstSet.getByLabel("Weight")).toHaveValue("62.5");
+  await weight.blur();
+  await expect(weight).toHaveValue("62.5");
   await firstSet.getByRole("button", { name: "Complete set" }).click();
   await page.getByRole("button", { name: /Finish Workout/ }).click();
   await page.getByRole("button", { name: "Yes" }).click();
