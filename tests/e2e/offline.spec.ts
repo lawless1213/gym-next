@@ -22,7 +22,7 @@ async function getHistoryDocs(request: APIRequestContext): Promise<HistoryDoc[]>
 const countHistoryDocs = async (request: APIRequestContext) => (await getHistoryDocs(request)).length;
 
 async function loginAndStartWorkout(page: Page) {
-  await page.goto("/");
+  await page.goto("/home");
   await page.getByRole("button", { name: "Login", exact: true }).click();
   await page.getByPlaceholder("Email").fill(E2E_USER.email);
   await page.getByPlaceholder("Password").fill(E2E_USER.password);

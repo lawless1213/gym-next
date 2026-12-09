@@ -43,7 +43,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!loading && !user && isProtectedRoute) {
-      router.replace("/");
+      router.replace("/home");
     }
   }, [loading, user, isProtectedRoute, router]);
 

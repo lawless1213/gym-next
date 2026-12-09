@@ -2,7 +2,7 @@ import { NavItem } from "@/types/navMenu";
 import { IconHome, IconBarbell, IconHistory, IconChartBar, IconAi, IconSettings } from "@tabler/icons-react";
 
 const navLinks: NavItem[] = [
-  { link: "/", label: "home", icon: <IconHome className="size-6" /> },
+  { link: "/home", label: "home", icon: <IconHome className="size-6" /> },
   { link: "/library", label: "library", icon: <IconBarbell className="size-6" /> },
   { link: "/history", label: "history", icon: <IconHistory className="size-6" />, loginRequired: true },
   {

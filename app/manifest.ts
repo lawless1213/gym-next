@@ -5,7 +5,9 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "NextForma",
     short_name: "NextForma",
     description: "Тренувальні програми, календар та фіксація прогресу",
-    start_url: "/",
+    // Stable identity for installed PWAs (defaults to start_url); the installed app opens the app, not the landing.
+    id: "/",
+    start_url: "/home",
     display: "standalone",
     background_color: "#060605",
     theme_color: "#060605",
