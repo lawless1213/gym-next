@@ -789,17 +789,77 @@
       "title": "Admin"
     },
     "title": "Admin panel",
-    "subtitle": "Coming soon: exercise catalog, users and subscriptions, AI usage.",
-    "sections": {
-      "catalog": "Exercise catalog",
-      "users": "Users and subscriptions",
-      "ai": "AI usage"
-    },
     "soon": "Coming soon",
-    "checking": "Checking access…",
     "signInRequired": "Sign in with an admin account to continue.",
     "signIn": "Sign in",
     "forbidden": "This account doesn't have access to the admin panel.",
-    "backToApp": "Back to the app"
+    "backToApp": "Back to the app",
+    "navLabel": "Admin sections",
+    "role": "Administrator",
+    "planned": "What will be here",
+    "nav": {
+      "overview": "Overview",
+      "users": "Users",
+      "subscriptions": "Subscriptions",
+      "catalog": "Exercise catalog",
+      "ai": "AI and limits",
+      "admins": "Admins"
+    },
+    "pages": {
+      "overview": {
+        "description": "How the app is doing over the last 7 days, and what needs attention.",
+        "planned": {
+          "1": "Users, active in 7 days, Premium, workouts and AI requests",
+          "2": "Signups and workouts per day for 14 days",
+          "3": "AI usage today",
+          "4": "Needs attention: Gemini errors, expiring subscriptions, exercises missing a translation"
+        }
+      },
+      "users": {
+        "description": "Find users and manage their accounts.",
+        "planned": {
+          "1": "Search by email or uid, filters for Premium, Free and admins",
+          "2": "User card: sign-in details, workouts, routines, last activity",
+          "3": "Grant, extend and cancel Premium manually",
+          "4": "Reset AI limits and restore free tries",
+          "5": "Admin rights, sign-in blocking, deleting the account and data"
+        }
+      },
+      "subscriptions": {
+        "description": "Premium subscriptions: active, expiring and granted manually.",
+        "planned": {
+          "1": "Counters for active and expiring within 7 days",
+          "2": "Subscriptions table with source, dates and state",
+          "3": "Grant Premium form with a period and a reason",
+          "4": "Once payments are connected: payment log, failed payments, refunds"
+        }
+      },
+      "catalog": {
+        "description": "Shared exercises that every user sees.",
+        "planned": {
+          "1": "List with search and a muscle filter",
+          "2": "Editor: name uk/en, muscle groups, equipment, difficulty, technique",
+          "3": "Exercise image",
+          "4": "Draft or published: drafts are hidden in the app"
+        }
+      },
+      "ai": {
+        "description": "Gemini requests: how many, for what and with which errors.",
+        "planned": {
+          "1": "Requests per day for 14 days, successes apart from errors",
+          "2": "Stats by type: routine, schedule, exercise, chat",
+          "3": "Most active users and those at the limit",
+          "4": "Change limits without a deploy"
+        }
+      },
+      "admins": {
+        "description": "Who can access the admin panel and what they changed.",
+        "planned": {
+          "1": "List of admins: who granted access and when",
+          "2": "Grant and revoke admin rights",
+          "3": "Admin action log with a filter by type"
+        }
+      }
+    }
   }
 }

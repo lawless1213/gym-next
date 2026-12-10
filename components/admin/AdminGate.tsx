@@ -8,6 +8,9 @@ import { checkAdminAccess } from "@/lib/server/actions/admin";
 import { buttonVariants } from "@/components/shared/Button";
 import { reportError } from "@/lib/monitoring";
 import { AdminActions } from "./AdminActions";
+import { AdminShell } from "./AdminShell";
+import { AnimatePresence } from "motion/react";
+import LoadingScreen from "@/components/widgets/LoadingScreen";
 
 type Access = "checking" | "granted" | "forbidden";
 
@@ -47,40 +50,41 @@ export function AdminGate({ children }: { children: React.ReactNode }) {
         ? access.value
         : "checking";
 
-  if (status === "granted") return <>{children}</>;
-
+  // Same loading screen as the app (AppShell): it fades out over the page once access is known.
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
-      <div className="absolute top-4 right-4">
-        <AdminActions />
-      </div>
-      {status === "checking" && (
-        <p
-          role="status"
-          className="text-muted-foreground">
-          {t("checking")}
-        </p>
+    <AnimatePresence mode="sync">
+      {status === "checking" ? (
+        <LoadingScreen key="loading" />
+      ) : status === "granted" ? (
+        <AdminShell key="admin">{children}</AdminShell>
+      ) : (
+        <main
+          key="gate"
+          className="relative flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
+          <div className="absolute top-4 right-4">
+            <AdminActions />
+          </div>
+          {status === "signedOut" ? (
+            <>
+              <p className="text-foreground">{t("signInRequired")}</p>
+              <Link
+                href="/home?auth=login"
+                className={buttonVariants()}>
+                {t("signIn")}
+              </Link>
+            </>
+          ) : (
+            <>
+              <p className="text-foreground">{t("forbidden")}</p>
+              <Link
+                href="/home"
+                className={buttonVariants({ variant: "secondary" })}>
+                {t("backToApp")}
+              </Link>
+            </>
+          )}
+        </main>
       )}
-      {status === "signedOut" && (
-        <>
-          <p className="text-foreground">{t("signInRequired")}</p>
-          <Link
-            href="/home?auth=login"
-            className={buttonVariants()}>
-            {t("signIn")}
-          </Link>
-        </>
-      )}
-      {status === "forbidden" && (
-        <>
-          <p className="text-foreground">{t("forbidden")}</p>
-          <Link
-            href="/home"
-            className={buttonVariants({ variant: "secondary" })}>
-            {t("backToApp")}
-          </Link>
-        </>
-      )}
-    </main>
+    </AnimatePresence>
   );
 }
