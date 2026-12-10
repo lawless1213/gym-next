@@ -115,7 +115,7 @@ No users yet, so this is the cheapest time to do it — start right after Stage 
   - Next: real landing copy/visuals/screenshots, OG image, theme/language switch on the landing.
 - [ ] 3.14 Admin panel (planned 2026-12-09), as outlined in 3.11: `(admin)/admin/*` route group with its own layout (no `AppShell`), `admin` custom claim (set via Admin SDK script), every server action guarded by `requireAdmin(idToken)` in `lib/server/*` (`import "server-only"`). Reads/writes go through the Admin SDK, so `firestore.rules` stay unchanged (no client access to other users' data). Server-rendered tables would need session cookies (see 3.7) — optional; client pages calling guarded server actions are enough to start. Scope (exercise catalog, users/subscriptions, AI usage) — to be decided. Rules/e2e: non-admin gets no data from admin actions.
   - Stub done 2026-12-09: `app/(admin)/admin` (own layout with `AuthProvider` only, `noindex`), `components/admin/AdminGate.tsx` (signed out → sign-in link; checks access with a fresh token via the `checkAdminAccess` server action), placeholder `AdminPage` with the three sections. `lib/server/auth/requireAdmin.ts` (`verifyIdToken(token, true)` + `admin === true` claim) — call it first in every admin action. Grant/revoke: `pnpm admin:set <email> [--revoke]` (`scripts/set-admin.mjs`, reads `.env.local`, keeps other claims).
-  - Next: decide the scope, build sections on guarded server actions, e2e with an admin user seeded in the emulator.
+  - Scope decided 2026-12-10: see [Stage 5 — Admin panel](#stage-5--admin-panel-p4). Theme/language toggles added (`components/admin/AdminActions.tsx`).
 
 ## Stage 4 — Product (P4, after stabilization)
 
@@ -131,6 +131,33 @@ No users yet, so this is the cheapest time to do it — start right after Stage 
   - Data: workout exercises already snapshot `muscleGroup` (optional in `types/workout.ts`) — make it required when saving; derive per-muscle sets/volume in `lib/domain/*` (pure + Vitest), reusing volume/periods logic.
   - UI: `MuscleSchema` today only takes `selectedMuscles` (on/off) — add an intensity mode (heatmap by sets or volume) plus a legend; read-only (`clickable={false}`). Easier after 3.8 (paths as data).
   - Nice to have: "not trained for N days" hint for neglected muscles; secondary muscles per exercise (schema change, catalog + AI prompts) — later.
+
+## Stage 5 — Admin panel (P4)
+
+Scope decided 2026-12-10 (prototype: Design canvas "NextForma admin prototype" — Overview, Users, Exercise catalog). Builds on the 3.14 stub.
+Rules for every section: data is read and written only by server actions in `lib/server/actions/admin/*` that call `requireAdmin(idToken)` first (Admin SDK, `import "server-only"`); `firestore.rules` stay unchanged; destructive actions ask for confirmation; UI strings in `admin.*` (uk + en).
+
+Order: 5.1 → 5.2 → 5.3 → 5.4 → 5.5 (users and catalog remove manual work in the Firebase console; the overview is useful once there is something to count).
+
+- [ ] 5.1 Users.
+  - List: search by email or uid, filters Premium / Free / admins, paginated (Admin SDK `listUsers` + `users/{uid}` docs). Columns: user + sign-in provider, registered, subscription + expiry, AI today, last activity.
+  - User card: Auth data (uid, email verified, provider), counts of workouts / routines / own exercises, last workout.
+  - Subscription: grant Premium manually for N days, extend, cancel — writes `subscribed` through `lib/subscription.ts` (the only way to give Premium until 4.1; later for compensations).
+  - AI: reset the premium daily limit (`aiUsage`), restore free tries.
+  - Access: make admin / revoke (same claim as `pnpm admin:set`), disable sign-in (Auth `disabled`), delete account and data (reuse the `deleteUserData` logic). Destructive actions confirm.
+- [ ] 5.2 Exercise catalog (`exercises` is read-only for the client today, so new exercises need the console).
+  - List with search and muscle filter, status draft / published.
+  - Editor: name uk/en, muscle groups (the keys `parseMuscleGroups` reads), equipment, difficulty, technique text uk/en, image upload to Storage `preview/`.
+  - Drafts are hidden in the app: add a `status` field, filter it in the catalog reads, bump `QUERY_CACHE_SCHEMA_VERSION`; rules test that clients still can't write `exercises`.
+- [ ] 5.3 Overview.
+  - KPIs: users, active in 7 days, Premium, workouts in 7 days, AI requests today; signups and workouts per day for 14 days.
+  - AI today: free tries used, premium requests, users at the daily limit.
+  - "Needs attention": invalid Gemini responses, subscriptions expiring within 3 days, catalog exercises missing an English name.
+  - Counts via Firestore `count()` aggregations / collection-group queries; cache them (e.g. a daily `stats/admin` doc) if reads get expensive.
+- [ ] 5.4 AI and limits: usage per day, invalid responses, top users by usage. Later: move `PREMIUM_DAILY_AI_LIMIT` and free tries from constants to a config doc so they change without a deploy.
+- [ ] 5.5 Admins and audit log: list of accounts with the `admin` claim, grant / revoke; an `adminLog` collection (who, what, when, target) written by every admin action, since they change other people's accounts and money.
+- [ ] 5.6 Subscriptions (after 4.1): webhook event log, failed payments, refunds. Until then subscriptions are a filter in 5.1.
+- [ ] 5.7 e2e: seed an admin user in the emulator; non-admin gets no data from admin actions; grant Premium → user sees Premium.
 
 ## Target structure (FSD-lite)
 
@@ -170,5 +197,6 @@ Decided against (for now): **fp-ts** (in maintenance, superseded by Effect) and 
 2. Stage 0 — in the order given above; must be done before launching payments (4.1).
 3. Stage 2 — tests, e2e and CI as a safety net.
 4. Stage 3 — right after Stage 2, while there are no users and breaking changes are free.
-   Current order (2026-12-09): 3.12, 3.13 done; 3.14 stub in place, sections once the scope is decided. 3.11 stays deferred — the landing and admin fit the current structure via route groups.
+   Current order (2026-12-09): 3.12, 3.13 done; 3.14 stub in place; its sections are Stage 5. 3.11 stays deferred — the landing and admin fit the current structure via route groups.
 5. Stage 4 — after stabilization.
+6. Stage 5 — admin panel, alongside Stage 4; 5.1 (manual Premium) is useful before payments (4.1).
