@@ -4,11 +4,16 @@ test.beforeEach(async ({ context, baseURL }) => {
   await context.addCookies([{ name: "locale", value: "en", url: baseURL! }]);
 });
 
-test("landing: header links open the auth modal in the app", async ({ page }) => {
+test("landing: header login opens the login modal in the app", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Log in" })).toBeVisible();
+  await page.getByRole("link", { name: "Log in" }).click();
+  await expect(page).toHaveURL(/\/home$/);
+  await expect(page.getByRole("dialog", { name: "Login" })).toBeVisible();
+});
 
-  await page.getByRole("link", { name: "Sign up" }).click();
+test("landing: hero sign-up opens the sign-up modal in the app", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Create a free account" }).click();
   await expect(page).toHaveURL(/\/home$/);
   await expect(page.getByRole("dialog", { name: "Sign Up" })).toBeVisible();
 });
