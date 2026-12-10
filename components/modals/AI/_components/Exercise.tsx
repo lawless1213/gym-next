@@ -2,21 +2,21 @@
 
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/Button";
-import { TextArea } from "@/components/ui/form/Textarea";
+import { Button } from "@/components/shared/Button";
+import { TextArea } from "@/components/shared/form/Textarea";
 import { useModal } from "@/components/modals/ModalProvider";
 import { toast } from "sonner";
 import { createUserExercise } from "@/lib/mutations/exercise";
 import { useAuth } from "@/hooks/useAuth";
 import { useQueryClient } from "@tanstack/react-query";
 import { DIFFICULTY, EQUIPMENT_GROUPS, GOALS, MUSCLE_GROUPS } from "@/data/exercise";
-import { Select } from "@/components/ui/form/Select";
-import { ChipGroup } from "@/components/ui/form/ChipGroup";
+import { Select } from "@/components/shared/form/Select";
+import { ChipGroup } from "@/components/shared/form/ChipGroup";
 import { generateAiExercise } from "@/lib/server/actions/ai/exercise";
 import { ExerciseCard } from "@/components/widgets/cards/ExerciseCard";
 import { useLocale, useTranslations } from "next-intl";
 import { useAiErrorMessage } from "@/hooks/useAiErrorMessage";
-import { TypewriterText } from "@/components/ui/TypewriterText";
+import { TypewriterText } from "@/components/shared/TypewriterText";
 import { AIExerciseFormData, AIExerciseSchema } from "@/lib/schemas";
 import { getLocalizedText, type Locale } from "@/types/common";
 import { queryKeys } from "@/lib/queryKeys";

@@ -1,8 +1,8 @@
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { useLocale, useTranslations } from "next-intl";
 import { BodyProgress } from "@/types";
-import SkeletonBone from "@/components/ui/Skeleton/SkeletonBone";
-import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
+import SkeletonBone from "@/components/shared/Skeleton/SkeletonBone";
+import SkeletonSwitcher from "@/components/shared/Skeleton/SkeletonSwitcher";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
 import { IconEdit } from "@tabler/icons-react";
 

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useModal } from "@/components/modals/ModalProvider";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { toast } from "sonner";
 import { IconBrandGithubFilled, IconBrandGoogleFilled } from "@tabler/icons-react";
 import { authErrorKey, getErrorCode } from "@/lib/errors/auth";

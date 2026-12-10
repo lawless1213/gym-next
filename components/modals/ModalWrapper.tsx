@@ -7,8 +7,8 @@ import { useModal } from "@/components/modals/ModalProvider";
 import clsx from "clsx";
 import { IconX } from "@tabler/icons-react";
 import { ModalType } from "@/components/modals/ModalRenderer";
-import { Button } from "@/components/ui/Button";
-import { PopoverLayerContext } from "@/components/ui/PopoverLayer";
+import { Button } from "@/components/shared/Button";
+import { PopoverLayerContext } from "@/components/shared/PopoverLayer";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 

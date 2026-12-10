@@ -1,6 +1,6 @@
 "use client";
 
-import { Select } from "@/components/ui/form/Select";
+import { Select } from "@/components/shared/form/Select";
 import { AppTheme, useAppTheme } from "@/hooks/useAppTheme";
 import { setUserLocale } from "@/i18n/i18n-action";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";

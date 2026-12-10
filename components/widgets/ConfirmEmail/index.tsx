@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { IconChevronRight, IconMailExclamation, IconReload } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";

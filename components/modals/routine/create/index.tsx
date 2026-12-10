@@ -3,9 +3,9 @@
 import { ModalWrapper } from "../../ModalWrapper";
 import { Controller, useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useAuth } from "@/hooks/useAuth";
-import { Input } from "@/components/ui/form/Input";
+import { Input } from "@/components/shared/form/Input";
 import { useModal } from "@/components/modals/ModalProvider";
 import { IconGridDots, IconPlus, IconSearch, IconTrash, IconX } from "@tabler/icons-react";
 import { useMemo, useState } from "react";

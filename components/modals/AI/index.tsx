@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ModalWrapper } from "../ModalWrapper";
 import { useTranslations } from "next-intl";
-import { Tabs } from "@/components/ui/Tabs";
+import { Tabs } from "@/components/shared/Tabs";
 import { AiChatContent } from "./_components/Chat";
 import { AiGeneration } from "./_components/Generation";
 import { Preview } from "./_components/Preview";

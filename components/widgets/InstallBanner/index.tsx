@@ -3,7 +3,7 @@
 import { IconDownload, IconX } from "@tabler/icons-react";
 import { useInstallPrompt } from "./useInstallPrompt";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 
 export default function InstallBanner() {
   const t = useTranslations("components.InstallBanner");

@@ -8,8 +8,8 @@ import { useAppTheme } from "@/hooks/useAppTheme";
 import { useModal } from "@/components/modals/ModalProvider";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip";
-import { Button } from "@/components/ui/Button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/shared/Tooltip";
+import { Button } from "@/components/shared/Button";
 import { setUserParams } from "@/lib/mutations/user";
 
 type HeaderProps = {

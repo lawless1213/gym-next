@@ -5,7 +5,7 @@ import { IconBarbell, IconFolderOpen } from "@tabler/icons-react";
 import Exercises from "@/components/library/exercises";
 import Routines from "@/components/library/routines";
 import { useTranslations } from "next-intl";
-import { Tabs } from "@/components/ui/Tabs";
+import { Tabs } from "@/components/shared/Tabs";
 
 type LibraryTab = "exercise" | "routine";
 

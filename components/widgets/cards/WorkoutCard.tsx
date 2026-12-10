@@ -2,7 +2,7 @@
 
 import { Routine } from "@/types";
 import { IconPlayerPlayFilled, IconBarbell, IconRotateClockwise } from "@tabler/icons-react";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useLocale, useTranslations } from "next-intl";
 import { useModal } from "@/components/modals/ModalProvider";
 import { getLocalizedText, type Locale } from "@/types/common";

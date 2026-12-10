@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { MouseEvent, ReactNode } from "react";
 import { IconPlus } from "@tabler/icons-react";
-import { Button } from "../ui/Button";
+import { Button } from "../shared/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";

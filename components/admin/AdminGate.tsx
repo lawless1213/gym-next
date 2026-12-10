@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/hooks/useAuth";
 import { checkAdminAccess } from "@/lib/server/actions/admin";
-import { buttonVariants } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/shared/Button";
 import { reportError } from "@/lib/monitoring";
 
 type Access = "checking" | "granted" | "forbidden";

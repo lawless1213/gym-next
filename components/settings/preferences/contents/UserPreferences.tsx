@@ -1,6 +1,6 @@
 "use client";
 
-import { Select } from "@/components/ui/form/Select";
+import { Select } from "@/components/shared/form/Select";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
 import { useTranslations } from "next-intl";
 

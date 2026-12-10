@@ -5,7 +5,7 @@ import { IconSearch } from "@tabler/icons-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useLocale, useTranslations } from "next-intl";
 import { useUserExercises } from "@/hooks/useServices/useExercises";
-import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
+import SkeletonSwitcher from "@/components/shared/Skeleton/SkeletonSwitcher";
 import { getLocalizedText } from "@/lib/utils";
 import { ExercisesSkeleton } from "../ExercisesSkeleton";
 import ExercisesList from "../ExercisesList";

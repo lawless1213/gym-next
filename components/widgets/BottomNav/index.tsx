@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner"; // Або ваш кастомний toast
 import { useAuth } from "@/hooks/useAuth";
 import { useModal } from "@/components/modals/ModalProvider";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/shared/Tooltip";
 import { getNavLinks } from "@/data/navMenu";
 import { NavItem } from "@/types/navMenu";
 import { IconCarambolaFilled } from "@tabler/icons-react";

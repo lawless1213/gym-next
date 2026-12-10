@@ -5,7 +5,7 @@ import { WorkoutSet } from "@/types";
 import { cn } from "@/lib/utils";
 import { IconCheck, IconMinus, IconPlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
 import {
   formatNumberText,

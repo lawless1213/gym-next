@@ -7,11 +7,11 @@ import { useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
 import RoutineCard from "../cards/RoutineCard";
 import { useSchedule } from "@/hooks/useServices/useSchedule";
-import SkeletonBone from "../../ui/Skeleton/SkeletonBone";
-import SkeletonSwitcher from "../../ui/Skeleton/SkeletonSwitcher";
+import SkeletonBone from "../../shared/Skeleton/SkeletonBone";
+import SkeletonSwitcher from "../../shared/Skeleton/SkeletonSwitcher";
 import { IconEdit, IconPlus } from "@tabler/icons-react";
 import { useModal } from "@/components/modals/ModalProvider";
-import { Button } from "../../ui/Button";
+import { Button } from "../../shared/Button";
 import { EMPTY_SCHEDULE } from "@/lib/services/schedule";
 import { toast } from "sonner";
 

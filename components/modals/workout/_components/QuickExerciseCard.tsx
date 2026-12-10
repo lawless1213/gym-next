@@ -15,7 +15,7 @@ import {
 } from "@tabler/icons-react";
 import { SetInput } from "./SetInput";
 import { useLocale, useTranslations } from "next-intl";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { getLocalizedText, type Locale } from "@/types/common";
 import { parseMuscleGroups } from "@/lib/domain/muscleGroups";
 

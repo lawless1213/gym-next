@@ -5,7 +5,7 @@ import { IconTrophy, IconActivity } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Progress from "@/components/stats/progress";
 import Records from "@/components/stats/records";
-import { Tabs } from "@/components/ui/Tabs";
+import { Tabs } from "@/components/shared/Tabs";
 import SubscribeBanner from "@/components/widgets/SubscribeBanner";
 
 type StatsTab = "progress" | "records";

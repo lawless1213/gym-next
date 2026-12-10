@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { IconAdjustmentsHorizontal, IconCarambolaFilled, IconUser } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { Tabs } from "@/components/ui/Tabs";
+import { Tabs } from "@/components/shared/Tabs";
 import Profile from "@/components/settings/profile";
 import Preferences from "@/components/settings/preferences";
 import Subscribe from "@/components/settings/subscribe";

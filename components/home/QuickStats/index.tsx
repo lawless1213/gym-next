@@ -1,10 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import QuickStat from "@/components/ui/QuickStat";
+import QuickStat from "@/components/shared/QuickStat";
 import { totalHistoryVolume } from "@/lib/utils";
-import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
-import SkeletonBone from "@/components/ui/Skeleton/SkeletonBone";
+import SkeletonSwitcher from "@/components/shared/Skeleton/SkeletonSwitcher";
+import SkeletonBone from "@/components/shared/Skeleton/SkeletonBone";
 import { PersonalRecord, WorkoutSession } from "@/types";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
 

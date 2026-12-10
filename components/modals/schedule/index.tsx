@@ -3,7 +3,7 @@
 import { ModalWrapper } from "../ModalWrapper";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { IconCheck } from "@tabler/icons-react";
 import { useEffect } from "react";

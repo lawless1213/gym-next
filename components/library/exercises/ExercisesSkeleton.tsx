@@ -1,4 +1,4 @@
-import SkeletonBone from "@/components/ui/Skeleton/SkeletonBone";
+import SkeletonBone from "@/components/shared/Skeleton/SkeletonBone";
 
 export const ExercisesSkeleton = (
   <div className="mt-6 space-y-6">

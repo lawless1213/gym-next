@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { IconBarbell, IconCalendar, IconChartBar, IconSparkles } from "@tabler/icons-react";
-import { buttonVariants } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/shared/Button";
 import { LiveWorkoutDemo } from "./LiveWorkoutDemo";
 
 // Placeholder landing (roadmap 3.13). The one moving part is the live workout in the hero; the rest stays quiet.

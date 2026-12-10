@@ -6,7 +6,7 @@ import LoginForm from "./LoginForm";
 import LoginWith from "./LoginWith";
 import { ModalWrapper } from "../ModalWrapper";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useModal } from "../ModalProvider";
 
 export type AuthModalData = { mode?: "login" | "register" };

@@ -10,8 +10,8 @@ import { useSwipeable } from "react-swipeable";
 import { toast } from "sonner";
 import { AnimatePresence, motion } from "motion/react";
 import { ExerciseCard } from "@/components/widgets/cards/ExerciseCard";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip";
-import { Button } from "../../ui/Button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/shared/Tooltip";
+import { Button } from "../../shared/Button";
 import { queryKeys } from "@/lib/queryKeys";
 
 interface RoutineListItemProps {

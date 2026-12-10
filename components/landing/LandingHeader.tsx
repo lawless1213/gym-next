@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { LogoMark, Wordmark } from "@/components/widgets/Logo";
-import { buttonVariants } from "@/components/ui/Button";
+import { buttonVariants } from "@/components/shared/Button";
 
 // Auth lives in the app (Firebase client SDK), so the buttons link into it and open the auth modal there
 // (components/auth/AuthQueryOpener.tsx).

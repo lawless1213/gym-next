@@ -1,7 +1,7 @@
 "use client";
 
-import SkeletonBone from "@/components/ui/Skeleton/SkeletonBone";
-import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
+import SkeletonBone from "@/components/shared/Skeleton/SkeletonBone";
+import SkeletonSwitcher from "@/components/shared/Skeleton/SkeletonSwitcher";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
 import { PersonalRecord } from "@/types";
 import { useTranslations } from "next-intl";
