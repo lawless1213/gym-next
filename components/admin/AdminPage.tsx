@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { LogoMark } from "@/components/shared/Logo";
+import { LogoMark } from "@/components/widgets/Logo";
 
 // Placeholder (roadmap 3.14): sections to build; each will load data through a requireAdmin-guarded server action.
 const SECTIONS = ["catalog", "users", "ai"] as const;

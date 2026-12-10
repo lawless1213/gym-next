@@ -8,7 +8,7 @@ import { AiChatContent } from "./_components/Chat";
 import { AiGeneration } from "./_components/Generation";
 import { Preview } from "./_components/Preview";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
-import ActionCard from "@/components/shared/cards/ActionCard";
+import ActionCard from "@/components/widgets/cards/ActionCard";
 
 type AiTab = "generation" | "chat";
 

@@ -15,7 +15,7 @@ import { MUSCLE_GROUPS } from "@/data/exercise";
 import { useTranslations } from "next-intl";
 import { ChipGroup } from "@/components/ui/form/ChipGroup";
 import { ExerciseFormData, exerciseSchema } from "@/lib/schemas";
-import MuscleSchema from "@/components/shared/MuscleSchema";
+import MuscleSchema from "@/components/widgets/MuscleSchema";
 import { queryKeys } from "@/lib/queryKeys";
 
 export function ExerciseCreateModal() {

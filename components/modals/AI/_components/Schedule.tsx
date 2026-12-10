@@ -14,7 +14,7 @@ import { weekDays } from "@/types";
 import { generateAiSchedule } from "@/lib/server/actions/ai/schedule";
 import { Select } from "@/components/ui/form/Select";
 import { ChipGroup } from "@/components/ui/form/ChipGroup";
-import { WeeklyCalendar } from "@/components/shared/WeeklyCalendar";
+import { WeeklyCalendar } from "@/components/widgets/WeeklyCalendar";
 import { TypewriterText } from "@/components/ui/TypewriterText";
 import { createAiUserSchedule } from "@/lib/mutations/schedule";
 import { useLocale, useTranslations } from "next-intl";

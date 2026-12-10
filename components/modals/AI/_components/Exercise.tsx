@@ -13,7 +13,7 @@ import { DIFFICULTY, EQUIPMENT_GROUPS, GOALS, MUSCLE_GROUPS } from "@/data/exerc
 import { Select } from "@/components/ui/form/Select";
 import { ChipGroup } from "@/components/ui/form/ChipGroup";
 import { generateAiExercise } from "@/lib/server/actions/ai/exercise";
-import { ExerciseCard } from "@/components/shared/cards/ExerciseCard";
+import { ExerciseCard } from "@/components/widgets/cards/ExerciseCard";
 import { useLocale, useTranslations } from "next-intl";
 import { useAiErrorMessage } from "@/hooks/useAiErrorMessage";
 import { TypewriterText } from "@/components/ui/TypewriterText";

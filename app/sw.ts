@@ -1,5 +1,5 @@
 // Service worker (Serwist). Built by `serwist build` into public/sw.js, registered by
-// components/shared/ServiceWorker.tsx. Worker globals come from the "webworker" lib in tsconfig.
+// components/widgets/ServiceWorker.tsx. Worker globals come from the "webworker" lib in tsconfig.
 /// <reference types="@serwist/next/typings" />
 import { defaultCache } from "@serwist/next/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";

@@ -7,9 +7,9 @@ import SkeletonBone from "@/components/ui/Skeleton/SkeletonBone";
 import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
 import { useModal } from "@/components/modals/ModalProvider";
 import { useTranslations } from "next-intl";
-import ActionCard from "@/components/shared/cards/ActionCard";
+import ActionCard from "@/components/widgets/cards/ActionCard";
 import RoutinesList from "./RoutinesList";
-import ButtonAdd from "@/components/shared/ButtonAdd";
+import ButtonAdd from "@/components/widgets/ButtonAdd";
 
 const RoutinesSkeleton = (
   <div className="space-y-3">

@@ -9,7 +9,7 @@ import { useState } from "react";
 import { useSwipeable } from "react-swipeable";
 import { toast } from "sonner";
 import { AnimatePresence, motion } from "motion/react";
-import { ExerciseCard } from "@/components/shared/cards/ExerciseCard";
+import { ExerciseCard } from "@/components/widgets/cards/ExerciseCard";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip";
 import { Button } from "../../ui/Button";
 import { queryKeys } from "@/lib/queryKeys";

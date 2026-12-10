@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { LogoMark, Wordmark } from "@/components/shared/Logo";
+import { LogoMark, Wordmark } from "@/components/widgets/Logo";
 
 export default function LoadingScreen() {
   const t = useTranslations("app");

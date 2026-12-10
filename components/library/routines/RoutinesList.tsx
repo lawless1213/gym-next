@@ -1,7 +1,7 @@
 "use client";
 
 import { IconMoodPuzzled } from "@tabler/icons-react";
-import RoutineCard from "../../shared/cards/RoutineCard";
+import RoutineCard from "../../widgets/cards/RoutineCard";
 import { useTranslations } from "next-intl";
 import { Routine } from "@/types";
 import { useState } from "react";

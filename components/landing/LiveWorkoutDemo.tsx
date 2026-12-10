@@ -5,9 +5,9 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { IconCheck, IconClock, IconTrophy } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import { BodyView } from "@/components/shared/MuscleSchema/BodyView";
-import { MAN_FRONT } from "@/components/shared/MuscleSchema/data/manFront";
-import { MAN_BACK } from "@/components/shared/MuscleSchema/data/manBack";
+import { BodyView } from "@/components/widgets/MuscleSchema/BodyView";
+import { MAN_FRONT } from "@/components/widgets/MuscleSchema/data/manFront";
+import { MAN_BACK } from "@/components/widgets/MuscleSchema/data/manBack";
 import type { MuscleGroup } from "@/types";
 
 type DemoSet = { weight: number; reps: number };

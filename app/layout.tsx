@@ -4,8 +4,8 @@ import "./globals.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import ThemeColorSync, { ThemeProvider } from "@/providers/ThemeProvider";
-import { CookieBanner } from "@/components/shared/CookieBanner";
-import { ServiceWorker } from "@/components/shared/ServiceWorker";
+// import { CookieBanner } from "@/components/widgets/CookieBanner";
+import { ServiceWorker } from "@/components/widgets/ServiceWorker";
 
 // Body text.
 const manrope = Manrope({

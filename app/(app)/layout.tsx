@@ -4,7 +4,7 @@ import { QueryProvider } from "@/providers/QueryProvider";
 import { UserPreferencesProvider } from "@/providers/UserPreferencesProvider";
 import { ModalProvider } from "@/components/modals/ModalProvider";
 import { TooltipProvider } from "@/components/ui/Tooltip";
-import AppShell from "@/components/shared/AppShell";
+import AppShell from "@/components/widgets/AppShell";
 import { AuthQueryOpener } from "@/components/auth/AuthQueryOpener";
 
 // The app itself (/home, /library, /history, /stats, /settings, /auth/action): client-side data with the

@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import { editUserRoutine } from "@/lib/mutations/routine";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRoutineEditModal } from "@/hooks/useModals/useRoutineEditModal";
-import { ExerciseCard } from "@/components/shared/cards/ExerciseCard";
+import { ExerciseCard } from "@/components/widgets/cards/ExerciseCard";
 import { useLocale, useTranslations } from "next-intl";
 import { RoutineFormData, routineSchema } from "@/lib/schemas/routine.schema";
 import { getLocalizedText, type Locale } from "@/types/common";

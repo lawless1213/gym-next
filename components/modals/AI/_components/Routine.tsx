@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/form/Input";
 import { ChipGroup } from "@/components/ui/form/ChipGroup";
 import { Select } from "@/components/ui/form/Select";
 import { generateAiRoutine } from "@/lib/server/actions/ai/routine";
-import RoutineCard from "@/components/shared/cards/RoutineCard";
+import RoutineCard from "@/components/widgets/cards/RoutineCard";
 import { createAiUserRoutine } from "@/lib/mutations/routine";
 import { useLocale, useTranslations } from "next-intl";
 import { useAiErrorMessage } from "@/hooks/useAiErrorMessage";

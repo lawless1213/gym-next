@@ -1,7 +1,7 @@
 "use client";
 
-import ActionCard from "@/components/shared/cards/ActionCard";
-import { WorkoutCard } from "@/components/shared/cards/WorkoutCard";
+import ActionCard from "@/components/widgets/cards/ActionCard";
+import { WorkoutCard } from "@/components/widgets/cards/WorkoutCard";
 import SkeletonBone from "@/components/ui/Skeleton/SkeletonBone";
 import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
 import { useAuth } from "@/hooks/useAuth";
