@@ -23,8 +23,9 @@ export async function getUserParams(userId: string): Promise<Partial<UserParams>
     return {};
   }
 
-  // `schedule` is loaded separately (useSchedule); keep it out of params.
-  const { schedule: _schedule, ...rest } = snapshot.data();
+  // `schedule` is loaded separately (useSchedule); `account` and `aiUsage` are server-side data
+  // (admin search index, AI counters) and don't belong in the cached params.
+  const { schedule: _schedule, account: _account, aiUsage: _aiUsage, ...rest } = snapshot.data();
 
   return {
     ...rest,

@@ -67,7 +67,7 @@ describe("users/{uid} document", () => {
     await assertSucceeds(updateDoc(doc(alice(), "users/alice"), { "schedule.monday": [] }));
   });
 
-  it("owner cannot change subscribed (whole or nested), createdAt or aiUsage", async () => {
+  it("owner cannot change subscribed (whole or nested), createdAt, aiUsage or account", async () => {
     await assertFails(
       updateDoc(doc(alice(), "users/alice"), { subscribed: { ...subscribed, plan: "lifetime", status: "active" } }),
     );
@@ -75,6 +75,8 @@ describe("users/{uid} document", () => {
     await assertFails(setDoc(doc(alice(), "users/alice"), { subscribed: { status: "active" } }, { merge: true }));
     await assertFails(updateDoc(doc(alice(), "users/alice"), { createdAt: new Date(0) }));
     await assertFails(updateDoc(doc(alice(), "users/alice"), { aiUsage: { day: "2026-01-01", count: 0 } }));
+    await assertFails(updateDoc(doc(alice(), "users/alice"), { "account.role": "admin" }));
+    await assertFails(updateDoc(doc(alice(), "users/alice"), { account: { email: "x@y.z" } }));
   });
 
   it("owner cannot create or delete the user doc (server-only)", async () => {
@@ -176,5 +178,11 @@ describe("default deny", () => {
   it("unknown top-level collections are closed", async () => {
     await assertFails(getDoc(doc(alice(), "admin/config")));
     await assertFails(setDoc(doc(alice(), "anything/x"), { a: 1 }));
+  });
+
+  it("adminLog is closed to every client, admins included (Admin SDK only)", async () => {
+    const admin = env.authenticatedContext("alice", { admin: true }).firestore();
+    await assertFails(getDocs(collection(admin, "adminLog")));
+    await assertFails(setDoc(doc(admin, "adminLog/x"), { action: "fake" }));
   });
 });

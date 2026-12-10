@@ -139,12 +139,12 @@ Rules for every section: data is read and written only by server actions in `lib
 
 Order: 5.1 → 5.2 → 5.3 → 5.4 → 5.5 (users and catalog remove manual work in the Firebase console; the overview is useful once there is something to count).
 
-- [ ] 5.1 Users.
-  - List: search by email or uid, filters Premium / Free / admins, paginated (Admin SDK `listUsers` + `users/{uid}` docs). Columns: user + sign-in provider, registered, subscription + expiry, AI today, last activity.
-  - User card: Auth data (uid, email verified, provider), counts of workouts / routines / own exercises, last workout.
-  - Subscription: grant Premium manually for N days, extend, cancel — writes `subscribed` through `lib/subscription.ts` (the only way to give Premium until 4.1; later for compensations).
-  - AI: reset the premium daily limit (`aiUsage`), restore free tries.
-  - Access: make admin / revoke (same claim as `pnpm admin:set`), disable sign-in (Auth `disabled`), delete account and data (reuse the `deleteUserData` logic). Destructive actions confirm.
+- [x] 5.1 Users (done 2026-12-10).
+  - Search index: `users/{uid}.account` `{ email, emailLower, role, disabled }` (`lib/userAccount.ts`), written by `initUserDoc` on every sign-in (also backfills `createdAt`), by admin actions and by `pnpm admin:set`; server-only in `firestore.rules` (+ rules test). Auth stays the source of truth; the list joins Auth (`getUsers`) and the doc (`toAdminUserRow` in `lib/admin/users.ts` + tests).
+  - `lib/server/actions/admin/users.ts`: `listAdminUsers` (email prefix search on `account.emailLower`, exact uid; browse newest first with filters on indexed fields — `firestore.indexes.json`; 25 per page, "Show more"), `getAdminUser` (counts of workouts / routines / own exercises, last workout), `grantPremium` / `cancelPremium` (`grantManualPremium` / `cancelSubscription` in `lib/subscription.ts`, extend from the end of an active subscription; `subscribed.source` = `manual`, `note` = reason), `resetAiDaily`, `restoreFreeTries`, `setAdmin`, `setDisabled` (+ revoke sessions), `deleteUserAccount` (shared `deleteUserDataByUid`). Each: `requireAdmin` → zod → Admin SDK → `logAdminAction` (`adminLog`, closed to clients). Own account: rights, blocking and deletion return `SELF_ACTION`. Error codes in `lib/errors/admin.ts`, translated `admin.errors.*`.
+  - UI `/admin/users`: shared `Input` (search), `Tabs` (filters), `Select`, `Button`, `SkeletonBone`; accordion of users, one open at a time (`?uid=` in the URL); card sections Subscription / AI / Data / Access, inline confirmation for risky actions (`ConfirmButton`). In-memory query cache + toasts in `AdminProviders`. `QUERY_CACHE_SCHEMA_VERSION` → 4 (`subscribed.source/note`; `account`/`aiUsage` no longer in user params). `PREMIUM_DAILY_AI_LIMIT` moved to `lib/config/aiLimits.ts`.
+  - Deploy: `firebase deploy --only firestore:rules,firestore:indexes`. Existing accounts get `account` on their next sign-in.
+  - Checked with a local harness (fake server data): list, accordion, filters, search, grant toast, inline confirm, phone layout. Not yet run against real Firebase/emulator — 5.7 e2e.
 - [ ] 5.2 Exercise catalog (`exercises` is read-only for the client today, so new exercises need the console).
   - List with search and muscle filter, status draft / published.
   - Editor: name uk/en, muscle groups (the keys `parseMuscleGroups` reads), equipment, difficulty, technique text uk/en, image upload to Storage `preview/`.

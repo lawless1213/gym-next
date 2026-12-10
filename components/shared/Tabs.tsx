@@ -3,6 +3,7 @@
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 import React from "react";
+import { centerInScroller } from "@/lib/dom/centerInScroller";
 import { Button } from "./Button";
 
 interface TabItem {
@@ -28,6 +29,15 @@ export function Tabs<T extends string>({ items, activeTab, onChange, children, t
   const panelId = `${baseId}-panel`;
   // Keep one tab focusable even if activeTab matches no item.
   const focusableId = items.some((item) => item.id === activeTab) ? activeTab : items[0]?.id;
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const centeredOnce = React.useRef(false);
+
+  // When the tabs overflow (a scrollable tablist on a phone), keep the active one in the middle.
+  const activeIndex = items.findIndex((item) => item.id === activeTab);
+  React.useEffect(() => {
+    centerInScroller(listRef.current, tabRefs.current[activeIndex] ?? null, centeredOnce.current);
+    centeredOnce.current = true;
+  }, [activeIndex]);
 
   // WAI-ARIA tabs with automatic activation: arrows/Home/End move focus and select.
   const handleKeyDown = (event: React.KeyboardEvent, index: number) => {
@@ -48,6 +58,7 @@ export function Tabs<T extends string>({ items, activeTab, onChange, children, t
   return (
     <>
       <div
+        ref={listRef}
         role="tablist"
         className={cn("relative flex gap-2 rounded-xl bg-secondary p-1 md:gap-4", tabsClasses)}>
         {items.map((item, index) => {

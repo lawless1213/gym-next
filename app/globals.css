@@ -181,3 +181,11 @@
   background: var(--volt);
   border-radius: 3px;
 }
+
+/* Horizontal scroll rows (admin tabs, admin nav on phones): keep swipe scrolling, hide the bar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
