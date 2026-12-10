@@ -1,10 +1,12 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { IconArrowLeft } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
+import { centerInScroller } from "@/lib/dom/centerInScroller";
 import { useAuth } from "@/hooks/useAuth";
 import { LogoMark } from "@/components/widgets/Logo";
 import { AdminActions } from "./AdminActions";
@@ -14,6 +16,15 @@ import { ADMIN_SECTIONS } from "./adminNav";
 export function AdminSidebar() {
   const t = useTranslations("admin");
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
+  const centeredOnce = useRef(false);
+
+  // On a phone the nav is a scrollable row: keep the current section in the middle.
+  useEffect(() => {
+    const nav = navRef.current;
+    centerInScroller(nav, nav?.querySelector<HTMLElement>("[data-active]") ?? null, centeredOnce.current);
+    centeredOnce.current = true;
+  }, [pathname]);
   const { user } = useAuth();
 
   return (
@@ -34,8 +45,9 @@ export function AdminSidebar() {
       </div>
 
       <nav
+        ref={navRef}
         aria-label={t("navLabel")}
-        className="-mx-1 overflow-x-auto md:mx-0 md:overflow-visible">
+        className="-mx-1 scrollbar-none overflow-x-auto md:mx-0 md:overflow-visible">
         <ul className="flex gap-1 px-1 md:flex-col md:px-0">
           {ADMIN_SECTIONS.map(({ key, href, icon: Icon }) => {
             const active = href === "/admin" ? pathname === href : pathname.startsWith(href);
@@ -44,6 +56,7 @@ export function AdminSidebar() {
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
+                  data-active={active || undefined}
                   className={cn(
                     "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-colors",
                     active
