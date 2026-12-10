@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { checkAdminAccess } from "@/lib/server/actions/admin";
 import { buttonVariants } from "@/components/shared/Button";
 import { reportError } from "@/lib/monitoring";
+import { AdminActions } from "./AdminActions";
 
 type Access = "checking" | "granted" | "forbidden";
 
@@ -49,7 +50,10 @@ export function AdminGate({ children }: { children: React.ReactNode }) {
   if (status === "granted") return <>{children}</>;
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
+    <main className="relative flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
+      <div className="absolute top-4 right-4">
+        <AdminActions />
+      </div>
       {status === "checking" && (
         <p
           role="status"
