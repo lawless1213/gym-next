@@ -2,7 +2,7 @@
 
 import { ExerciseListItem } from "@/components/library/exercises/ExerciseListItem";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { Exercise } from "@/types";
 import { useState } from "react";
 import { IconMoodPuzzled } from "@tabler/icons-react";

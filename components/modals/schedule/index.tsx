@@ -3,14 +3,14 @@
 import { ModalWrapper } from "../ModalWrapper";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { IconCheck } from "@tabler/icons-react";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRoutines } from "@/hooks/useServices/useRoutines";
-import RoutineCard from "@/components/shared/cards/RoutineCard";
+import RoutineCard from "@/components/widgets/cards/RoutineCard";
 import { useScheduleModal } from "@/hooks/useModals/useScheduleModal";
 import { useTranslations } from "next-intl";
 import { weekDays } from "@/types";

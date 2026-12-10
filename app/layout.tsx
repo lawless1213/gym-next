@@ -1,17 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Unbounded } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "@/providers/AuthProvider";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import ThemeColorSync, { ThemeProvider } from "@/providers/ThemeProvider";
-import { QueryProvider } from "@/providers/QueryProvider";
-import AppShell from "@/components/shared/AppShell";
-import { ModalProvider } from "@/components/modals/ModalProvider";
-import { TooltipProvider } from "@/components/ui/Tooltip";
-import { UserPreferencesProvider } from "@/providers/UserPreferencesProvider";
-import { CookieBanner } from "@/components/shared/CookieBanner";
-import { ServiceWorker } from "@/components/shared/ServiceWorker";
+// import { CookieBanner } from "@/components/widgets/CookieBanner";
+import { ServiceWorker } from "@/components/widgets/ServiceWorker";
 
 // Body text.
 const manrope = Manrope({
@@ -80,18 +74,10 @@ export default async function RootLayout({
           <ThemeColorSync />
           <ServiceWorker />
           <NextIntlClientProvider>
-            <CookieBanner />
-            <AuthProvider>
-              <QueryProvider>
-                <UserPreferencesProvider>
-                  <ModalProvider>
-                    <TooltipProvider delayDuration={200}>
-                      <AppShell>{children}</AppShell>
-                    </TooltipProvider>
-                  </ModalProvider>
-                </UserPreferencesProvider>
-              </QueryProvider>
-            </AuthProvider>
+            {/* <CookieBanner /> */}
+            {/* Firebase, data and the app shell live in the route group layouts: (app), (admin).
+                The landing in (marketing) is plain server-rendered HTML. */}
+            {children}
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

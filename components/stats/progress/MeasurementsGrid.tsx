@@ -1,8 +1,8 @@
 import { IconTrendingDown, IconTrendingUp } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { BodyProgress } from "@/types";
-import SkeletonBone from "@/components/ui/Skeleton/SkeletonBone";
-import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
+import SkeletonBone from "@/components/shared/Skeleton/SkeletonBone";
+import SkeletonSwitcher from "@/components/shared/Skeleton/SkeletonSwitcher";
 
 type MetricItem = {
   key: keyof BodyProgress;

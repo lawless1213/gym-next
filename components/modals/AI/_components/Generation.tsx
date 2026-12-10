@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AiExerciseContent } from "./Exercise";
 import { IconBarbell, IconCalendarBolt, IconTreadmill } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { Tabs } from "@/components/ui/Tabs";
+import { Tabs } from "@/components/shared/Tabs";
 import { AiRoutineContent } from "./Routine";
 import { AiScheduleContent } from "./Schedule";
 

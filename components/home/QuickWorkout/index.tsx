@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { IconBolt } from "@tabler/icons-react";
-import ButtonAdd from "@/components/shared/ButtonAdd";
+import ButtonAdd from "@/components/widgets/ButtonAdd";
 import { useStartQuickWorkout } from "@/hooks/useStartQuickWorkout";
 
 export default function QuickWorkout() {

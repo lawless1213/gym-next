@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { useReauthModal } from "@/hooks/useModals/useReauthModal";
 import { useTranslations } from "next-intl";

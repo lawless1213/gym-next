@@ -6,11 +6,16 @@ import LoginForm from "./LoginForm";
 import LoginWith from "./LoginWith";
 import { ModalWrapper } from "../ModalWrapper";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
+import { useModal } from "../ModalProvider";
+
+export type AuthModalData = { mode?: "login" | "register" };
 
 export function AuthModal() {
   const t = useTranslations("auth");
-  const [isSignUp, setIsSignUp] = useState(false);
+  const { data } = useModal();
+  // open("auth", { mode: "register" }) starts on the sign-up form (landing "Sign up" → /home?auth=register).
+  const [isSignUp, setIsSignUp] = useState(() => (data as AuthModalData | null)?.mode === "register");
 
   return (
     <ModalWrapper

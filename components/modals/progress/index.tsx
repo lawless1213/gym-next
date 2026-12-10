@@ -3,8 +3,8 @@
 import { ModalWrapper } from "../ModalWrapper";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/form/Input";
+import { Button } from "@/components/shared/Button";
+import { Input } from "@/components/shared/form/Input";
 import { useModal } from "@/components/modals/ModalProvider";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";

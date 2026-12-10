@@ -5,7 +5,7 @@ import { IconCheck, IconLoader2 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { PlanId } from "@/types/subscribe";
 import { DEFAULT_PLANS } from "@/data/subscribe";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useTranslations } from "next-intl";
 
 export default function Plans() {

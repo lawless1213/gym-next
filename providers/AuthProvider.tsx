@@ -20,6 +20,7 @@ import {
 import { auth } from "@/lib/config/firebaseConfig";
 import { deleteUserData, initUserDoc } from "@/lib/server/actions/user";
 import { reportError } from "@/lib/monitoring";
+import { setSessionHint } from "@/lib/sessionHint";
 import * as Sentry from "@sentry/nextjs";
 
 export type AuthContextValue = {
@@ -55,6 +56,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
       setLoading(false);
+      setSessionHint(!!firebaseUser);
       // Only the uid (no email/name) so errors can be grouped per user.
       Sentry.setUser(firebaseUser ? { id: firebaseUser.uid } : null);
     });

@@ -1,13 +1,13 @@
 "use client";
 
 import { useModal } from "@/components/modals/ModalProvider";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
 import { IconEdit } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/shared/Tooltip";
 
 export default function Personal() {
   const { params } = useUserPreferences();

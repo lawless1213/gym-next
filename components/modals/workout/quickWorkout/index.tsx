@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useAllExercises } from "@/hooks/useServices/useExercises";
 import { useWorkoutSession } from "@/hooks/workout/useWorkoutSession";
 import { useModal } from "@/components/modals/ModalProvider";
-import { Select } from "@/components/ui/form/Select";
+import { Select } from "@/components/shared/form/Select";
 import { Timestamp } from "firebase/firestore";
 import { WorkoutHeader } from "../_components/WorkoutHeader";
 import { WorkoutFooter } from "../_components/WorkoutFooter";

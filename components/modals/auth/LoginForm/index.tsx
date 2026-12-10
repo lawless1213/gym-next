@@ -1,9 +1,9 @@
 "use client";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useAuth } from "@/hooks/useAuth";
-import { Input } from "@/components/ui/form/Input";
+import { Input } from "@/components/shared/form/Input";
 import { authErrorKey } from "@/lib/errors/auth";
 import { useModal } from "@/components/modals/ModalProvider";
 import { useTranslations } from "next-intl";

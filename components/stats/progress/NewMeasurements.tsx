@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { IconEdit } from "@tabler/icons-react";
 import { useModal } from "@/components/modals/ModalProvider";
-import ButtonAdd from "@/components/shared/ButtonAdd";
+import ButtonAdd from "@/components/widgets/ButtonAdd";
 import { useRouter } from "next/navigation";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
 

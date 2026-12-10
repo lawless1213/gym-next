@@ -10,9 +10,9 @@ import {
   IconTrophy,
   IconTrophyFilled,
 } from "@tabler/icons-react";
-import { Button } from "@/components/ui/Button";
-import SkeletonBone from "@/components/ui/Skeleton/SkeletonBone";
-import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
+import { Button } from "@/components/shared/Button";
+import SkeletonBone from "@/components/shared/Skeleton/SkeletonBone";
+import SkeletonSwitcher from "@/components/shared/Skeleton/SkeletonSwitcher";
 import { useStartQuickWorkout } from "@/hooks/useStartQuickWorkout";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
 import { dailyVariant, getBannerState, type BannerState } from "@/lib/domain/banner";

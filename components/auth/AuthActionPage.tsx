@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { applyActionCode } from "firebase/auth";
 import { auth } from "@/lib/config/firebaseConfig";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useTranslations } from "next-intl";
 import { useModal } from "@/components/modals/ModalProvider";
 

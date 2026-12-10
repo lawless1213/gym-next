@@ -5,15 +5,15 @@ import { IconSearch } from "@tabler/icons-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useLocale, useTranslations } from "next-intl";
 import { useUserExercises } from "@/hooks/useServices/useExercises";
-import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
+import SkeletonSwitcher from "@/components/shared/Skeleton/SkeletonSwitcher";
 import { getLocalizedText } from "@/lib/utils";
 import { ExercisesSkeleton } from "../ExercisesSkeleton";
 import ExercisesList from "../ExercisesList";
-import ButtonAdd from "@/components/shared/ButtonAdd";
+import ButtonAdd from "@/components/widgets/ButtonAdd";
 import { useModal } from "@/components/modals/ModalProvider";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
 import { useRouter } from "next/navigation";
-import SubscribeBanner from "@/components/shared/SubscribeBanner";
+import SubscribeBanner from "@/components/widgets/SubscribeBanner";
 import type { Locale } from "@/types/common";
 
 const ITEMS_PER_PAGE = 10;

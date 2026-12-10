@@ -1,10 +1,10 @@
 "use client";
 
 import { useModal } from "@/components/modals/ModalProvider";
-import ActionCard from "@/components/shared/cards/ActionCard";
-import RecordCard from "@/components/shared/cards/RecordCard";
-import SkeletonBone from "@/components/ui/Skeleton/SkeletonBone";
-import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
+import ActionCard from "@/components/widgets/cards/ActionCard";
+import RecordCard from "@/components/widgets/cards/RecordCard";
+import SkeletonBone from "@/components/shared/Skeleton/SkeletonBone";
+import SkeletonSwitcher from "@/components/shared/Skeleton/SkeletonSwitcher";
 import { useAuth } from "@/hooks/useAuth";
 import { PersonalRecord } from "@/types";
 import { IconBolt } from "@tabler/icons-react";

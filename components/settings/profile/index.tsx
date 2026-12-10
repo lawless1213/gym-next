@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import DeleteUser from "./contents/DeleteUser";
 import Personal from "./Personal";
-import ConfirmEmail from "../../shared/ConfirmEmail";
+import ConfirmEmail from "../../widgets/ConfirmEmail";
 import ChangeEmail from "./contents/ChangeEmail";
 import ChangePassword from "./contents/ChangePassword";
 import SettingsSection from "../SettingsSection";

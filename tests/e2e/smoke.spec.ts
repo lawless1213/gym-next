@@ -9,7 +9,7 @@ test.beforeEach(async ({ context, baseURL }) => {
 });
 
 test("login → workout → history → stats", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/home");
 
   // Login
   await page.getByRole("button", { name: "Login", exact: true }).click();

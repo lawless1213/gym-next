@@ -2,22 +2,22 @@
 
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@/components/shared/Button";
 import { useModal } from "@/components/modals/ModalProvider";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { useQueryClient } from "@tanstack/react-query";
 import { DIFFICULTY, EQUIPMENT_GROUPS, GOALS, MUSCLE_GROUPS } from "@/data/exercise";
-import { TextArea } from "@/components/ui/form/Textarea";
-import { Input } from "@/components/ui/form/Input";
-import { ChipGroup } from "@/components/ui/form/ChipGroup";
-import { Select } from "@/components/ui/form/Select";
+import { TextArea } from "@/components/shared/form/Textarea";
+import { Input } from "@/components/shared/form/Input";
+import { ChipGroup } from "@/components/shared/form/ChipGroup";
+import { Select } from "@/components/shared/form/Select";
 import { generateAiRoutine } from "@/lib/server/actions/ai/routine";
-import RoutineCard from "@/components/shared/cards/RoutineCard";
+import RoutineCard from "@/components/widgets/cards/RoutineCard";
 import { createAiUserRoutine } from "@/lib/mutations/routine";
 import { useLocale, useTranslations } from "next-intl";
 import { useAiErrorMessage } from "@/hooks/useAiErrorMessage";
-import { TypewriterText } from "@/components/ui/TypewriterText";
+import { TypewriterText } from "@/components/shared/TypewriterText";
 import { AIRoutineAFormData, AIRoutineSchema } from "@/lib/schemas";
 import { queryKeys } from "@/lib/queryKeys";
 

@@ -1,8 +1,8 @@
 import { IconTrendingDown, IconTrendingUp, IconActivity } from "@tabler/icons-react";
 import { useLocale } from "next-intl";
 import { Measurement } from "@/types";
-import SkeletonBone from "@/components/ui/Skeleton/SkeletonBone";
-import SkeletonSwitcher from "@/components/ui/Skeleton/SkeletonSwitcher";
+import SkeletonBone from "@/components/shared/Skeleton/SkeletonBone";
+import SkeletonSwitcher from "@/components/shared/Skeleton/SkeletonSwitcher";
 interface MeasurementsListProps {
   progress: Measurement[];
   loading: boolean;
