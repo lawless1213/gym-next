@@ -74,7 +74,7 @@ export default async function RootLayout({
           <ThemeColorSync />
           <ServiceWorker />
           <NextIntlClientProvider>
-            <CookieBanner />
+            {/* <CookieBanner /> */}
             {/* Firebase, data and the app shell live in the route group layouts: (app), (admin).
                 The landing in (marketing) is plain server-rendered HTML. */}
             {children}
