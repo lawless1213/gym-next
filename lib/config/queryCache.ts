@@ -6,9 +6,10 @@
  *
  * Deliberately NOT tied to the build id: that would wipe the offline cache on every deploy.
  *
- * History: 2 — initial persisted cache; 3 — query key factory (commonExercises, history/records/progress keys).
+ * History: 2 — initial persisted cache; 3 — query key factory (commonExercises, history/records/progress keys);
+ * 4 — `subscribed.source` / `subscribed.note`, `account` and `aiUsage` no longer in user params.
  */
-export const QUERY_CACHE_SCHEMA_VERSION = 3;
+export const QUERY_CACHE_SCHEMA_VERSION = 4;
 
 /** How long the persisted cache is trusted at all. */
 export const QUERY_CACHE_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 7;

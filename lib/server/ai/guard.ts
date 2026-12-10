@@ -5,8 +5,9 @@ import { FieldValue } from "firebase-admin/firestore";
 import { reportError } from "@/lib/monitoring";
 import type { AiErrorCode, AiFailure } from "@/lib/errors/ai";
 
-/** Max AI requests per UTC day for premium users (protects the Gemini bill). */
-export const PREMIUM_DAILY_AI_LIMIT = 50;
+import { PREMIUM_DAILY_AI_LIMIT } from "@/lib/config/aiLimits";
+
+export { PREMIUM_DAILY_AI_LIMIT };
 
 /** `users/{uid}.aiUsage` — server-only (see firestore.rules). */
 type AiUsage = { day: string; count: number };
