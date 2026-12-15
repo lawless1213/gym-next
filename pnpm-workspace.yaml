@@ -9,3 +9,9 @@ allowBuilds:
   re2: false
   sharp: false
   unrs-resolver: false
+
+# firebase-admin 14 depends on jwks-rsa 4, which `require()`s the ESM-only jose 6. That needs Node's require(esm)
+# (20.19+ / 22.12+); when a runtime doesn't have it, `firebase-admin/auth` fails to load (seen on Vercel). jwks-rsa 3
+# has the same API and uses the CommonJS jose 4, so it loads on any Node. Remove once firebase-admin no longer needs it.
+overrides:
+  jwks-rsa: ^3.2.0

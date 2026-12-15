@@ -42,10 +42,16 @@ export type AuthContextValue = {
 /** Read it with `useAuth()` from hooks/useAuth.ts. */
 export const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-// Creates the Firestore user doc on the server (Admin SDK). Idempotent.
+// Creates the Firestore user doc on the server (Admin SDK). Idempotent, and runs again on the next sign-in.
+// Never throws: by now Firebase sign-in has succeeded, so a server failure here (the action can't even load, for
+// example) must not show "couldn't sign in" to a user who is in fact signed in. It goes to Sentry instead.
 async function ensureUserDoc(user: User) {
-  const result = await initUserDoc(await user.getIdToken());
-  if (!result.ok) reportError(new Error(result.error), "initUserDoc failed");
+  try {
+    const result = await initUserDoc(await user.getIdToken());
+    if (!result.ok) reportError(new Error(result.error), "initUserDoc failed");
+  } catch (error) {
+    reportError(error, "initUserDoc threw");
+  }
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
