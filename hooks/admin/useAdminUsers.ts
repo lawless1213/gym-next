@@ -75,10 +75,10 @@ export function useAdminUserAction<A>(
     },
     onSuccess: (_data, arg) => {
       toast.success(success(arg));
-      // The Admins page shows admin rights and the audit log, which these actions change too.
+      // The Admins and Subscriptions pages show admin rights, the audit log and Premium, which these change too.
       return Promise.all(
-        [queryKeys.admin.users(), queryKeys.admin.admins(), queryKeys.admin.log()].map((queryKey) =>
-          queryClient.invalidateQueries({ queryKey }),
+        [queryKeys.admin.users(), queryKeys.admin.admins(), queryKeys.admin.log(), queryKeys.admin.subscriptions()].map(
+          (queryKey) => queryClient.invalidateQueries({ queryKey }),
         ),
       );
     },

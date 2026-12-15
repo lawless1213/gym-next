@@ -27,8 +27,9 @@ export function AdminUsersPage() {
   const openUid = searchParams.get("uid");
 
   const [filter, setFilter] = useState<AdminUserFilter>("all");
-  const [search, setSearch] = useState("");
-  const [query, setQuery] = useState("");
+  // `?q=` pre-fills the search (links from other admin pages open a user this way, with `?uid=` for the card).
+  const [search, setSearch] = useState(() => searchParams.get("q") ?? "");
+  const [query, setQuery] = useState(() => (searchParams.get("q") ?? "").trim());
 
   useEffect(() => {
     const id = setTimeout(() => setQuery(search.trim()), SEARCH_DELAY_MS);

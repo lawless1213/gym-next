@@ -20,9 +20,10 @@ import {
 import { PREMIUM_DAILY_AI_LIMIT } from "@/lib/config/aiLimits";
 import { FREE_AI_TRIES } from "@/lib/schemas/subscription.schema";
 import { ConfirmButton } from "../ConfirmButton";
+import { PREMIUM_PERIODS, PREMIUM_REASONS } from "@/lib/admin/subscriptions";
 
-const PERIODS = ["7", "30", "90", "365"] as const;
-const REASONS = ["tester", "compensation", "gift", "other"] as const;
+const PERIODS = PREMIUM_PERIODS;
+const REASONS = PREMIUM_REASONS;
 /** Heights of the shared controls (Button h-9 / sm h-8, Select trigger), mirrored by the skeleton. */
 const BUTTON_HEIGHT = 36;
 const BUTTON_SM_HEIGHT = 32;

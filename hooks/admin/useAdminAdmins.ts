@@ -45,7 +45,11 @@ export function useAdminLog(filters: AdminLogFilters) {
 }
 
 /** Grant or revoke; refreshes the admin list, the log and the users section (its "Admins" filter and cards). */
-function useAccessMutation<A>(action: (idToken: string, arg: A) => ReturnType<typeof revokeAdmin>, success: string) {
+function useAccessMutation<A>(
+  action: (idToken: string, arg: A) => ReturnType<typeof revokeAdmin>,
+  success: string,
+  notFound?: string,
+) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const errorMessage = useAdminErrorMessage();
@@ -62,11 +66,15 @@ function useAccessMutation<A>(action: (idToken: string, arg: A) => ReturnType<ty
         ),
       );
     },
-    onError: (error) => toast.error(errorMessage(error)),
+    onError: (error) =>
+      toast.error(
+        notFound && error instanceof AdminError && error.code === "NOT_FOUND" ? notFound : errorMessage(error),
+      ),
   });
 }
 
-export const useGrantAdmin = (success: string) =>
-  useAccessMutation((idToken: string, email: string) => grantAdminByEmail(idToken, { email }), success);
+/** `notFound`: shown when no account has that email. */
+export const useGrantAdmin = (success: string, notFound: string) =>
+  useAccessMutation((idToken: string, email: string) => grantAdminByEmail(idToken, { email }), success, notFound);
 
 export const useRevokeAdmin = (success: string) => useAccessMutation(revokeAdmin, success);

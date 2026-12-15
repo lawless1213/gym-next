@@ -1113,7 +1113,8 @@
         "email": "Email of an existing account",
         "hint": "Admins see every user's data and change subscriptions and the catalog. The rights work after the next sign-in.",
         "submit": "Grant admin rights",
-        "invalid": "Enter a valid email."
+        "invalid": "Enter a valid email.",
+        "notFound": "No account with this email. The person needs to sign up first."
       },
       "done": {
         "granted": "Admin rights granted",
@@ -1178,6 +1179,52 @@
           "equipmentNone": "not set",
           "bulk": "in bulk"
         }
+      }
+    },
+    "subscriptions": {
+      "description": "Until payments exist, Premium is granted here by hand. Once payments are connected, the payment log will appear here.",
+      "stats": {
+        "label": "Subscription status",
+        "active": "Active Premium",
+        "expiring": "Ending within {days} days",
+        "granted": "Granted by hand this month",
+        "expired": "Ended in the last {days} days"
+      },
+      "filters": {
+        "active": "Active",
+        "expiring": "Ending soon",
+        "expired": "Ended",
+        "all": "All"
+      },
+      "state": {
+        "active": "Active",
+        "expiring": "Ending soon",
+        "expired": "Ended"
+      },
+      "source": {
+        "manual": "By hand",
+        "payment": "Payment"
+      },
+      "until": "until {date}",
+      "ended": "ended {date}",
+      "noEnd": "no end date",
+      "list": {
+        "label": "Subscriptions",
+        "search": "Search by email or uid",
+        "empty": "Nobody here.",
+        "retry": "Try again"
+      },
+      "grant": {
+        "title": "Grant Premium",
+        "email": "User's email",
+        "invalid": "Enter a valid email.",
+        "period": "Period",
+        "reason": "Reason",
+        "hint": "Starts at once. If Premium is already active, the period is added to it. The action goes to the audit log.",
+        "submit": "Grant Premium",
+        "done": "Premium granted",
+        "doneExtend": "Premium extended",
+        "notFound": "No account with this email. The person needs to sign up first."
       }
     }
   }

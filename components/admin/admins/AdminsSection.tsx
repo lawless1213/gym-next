@@ -21,7 +21,7 @@ export function AdminsSection() {
   const { user: me } = useAuth();
   const admins = useAdminList();
   const revoke = useRevokeAdmin(t("done.revoked"));
-  const grant = useGrantAdmin(t("done.granted"));
+  const grant = useGrantAdmin(t("done.granted"), t("add.notFound"));
   const [email, setEmail] = useState("");
   const [touched, setTouched] = useState(false);
   const emailValid = EMAIL.test(email.trim());

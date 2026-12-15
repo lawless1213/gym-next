@@ -7,8 +7,9 @@ import { adminAuth, adminDb } from "@/lib/firebase/firebase-admin";
 import { AdminActionError, adminAction, isAuthNotFound } from "@/lib/server/admin/action";
 import { logAdminAction } from "@/lib/server/admin/log";
 import { setAdminRights } from "@/lib/server/admin/access";
+import { grantPremiumTo, subscriptionForFirestore } from "@/lib/server/admin/premium";
 import { deleteUserDataByUid } from "@/lib/server/data/userData";
-import { cancelSubscription, grantManualPremium, isSubscriptionActive, parseSubscription } from "@/lib/subscription";
+import { cancelSubscription, parseSubscription } from "@/lib/subscription";
 import { FREE_AI_TRIES } from "@/lib/schemas/subscription.schema";
 import { normalizeEmailQuery } from "@/lib/userAccount";
 import {
@@ -20,7 +21,6 @@ import {
   type AdminUserRow,
 } from "@/lib/admin/users";
 import type { AdminResult } from "@/lib/errors/admin";
-import type { Subscription } from "@/types/subscribe";
 
 // Admin "Users" section (roadmap 5.1). Every action: adminAction (requireAdmin → zod) → Admin SDK → audit log.
 
@@ -31,11 +31,6 @@ async function authUsersByUid(uids: string[]): Promise<Map<string, UserRecord>> 
   if (uids.length === 0) return new Map();
   const { users: found } = await adminAuth.getUsers(uids.map((uid) => ({ uid })));
   return new Map(found.map((u) => [u.uid, u]));
-}
-
-/** Firestore keeps `expiresAt` as a Timestamp (see types/subscribe.ts). */
-function subscriptionForFirestore(sub: Subscription) {
-  return { ...sub, expiresAt: sub.expiresAt === null ? null : Timestamp.fromMillis(sub.expiresAt) };
 }
 
 // ── Reads ───────────────────────────────────────────────────────────────────
@@ -146,21 +141,7 @@ const grantSchema = z.object({
 /** Grants Premium for N days, or extends an active subscription from its end (lib/subscription.ts). */
 export async function grantPremium(idToken: string, input: z.input<typeof grantSchema>): Promise<AdminResult> {
   const result = await adminAction(idToken, grantSchema, input, async (adminUid, { uid, days, note }) => {
-    const ref = users().doc(uid);
-    const extended = await adminDb.runTransaction(async (tx) => {
-      const snap = await tx.get(ref);
-      if (!snap.exists) throw new AdminActionError("NOT_FOUND");
-      const current = parseSubscription(snap.get("subscribed"));
-      const wasActive = isSubscriptionActive(current);
-      tx.update(ref, { subscribed: subscriptionForFirestore(grantManualPremium(current, { days, note })) });
-      return wasActive;
-    });
-    await logAdminAction({
-      adminUid,
-      action: extended ? "subscription.extend" : "subscription.grant",
-      targetUid: uid,
-      details: { days, note },
-    });
+    await grantPremiumTo(adminUid, uid, days, note);
   });
   return result.ok ? { ok: true } : result;
 }
