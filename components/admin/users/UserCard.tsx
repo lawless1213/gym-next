@@ -19,7 +19,7 @@ import {
 } from "@/lib/server/actions/admin/users";
 import { PREMIUM_DAILY_AI_LIMIT } from "@/lib/config/aiLimits";
 import { FREE_AI_TRIES } from "@/lib/schemas/subscription.schema";
-import { ConfirmButton } from "./ConfirmButton";
+import { ConfirmButton } from "../ConfirmButton";
 
 const PERIODS = ["7", "30", "90", "365"] as const;
 const REASONS = ["tester", "compensation", "gift", "other"] as const;

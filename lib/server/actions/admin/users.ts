@@ -4,10 +4,9 @@ import { z } from "zod";
 import { FieldValue, Timestamp, type DocumentSnapshot, type Query } from "firebase-admin/firestore";
 import type { UserRecord } from "firebase-admin/auth";
 import { adminAuth, adminDb } from "@/lib/firebase/firebase-admin";
-import { requireAdmin } from "@/lib/server/auth/requireAdmin";
+import { AdminActionError, adminAction, isAuthNotFound } from "@/lib/server/admin/action";
 import { logAdminAction } from "@/lib/server/admin/log";
 import { deleteUserDataByUid } from "@/lib/server/data/userData";
-import { reportError } from "@/lib/monitoring";
 import { cancelSubscription, grantManualPremium, isSubscriptionActive, parseSubscription } from "@/lib/subscription";
 import { FREE_AI_TRIES } from "@/lib/schemas/subscription.schema";
 import { normalizeEmailQuery } from "@/lib/userAccount";
@@ -19,47 +18,13 @@ import {
   type AdminUserDetails,
   type AdminUserRow,
 } from "@/lib/admin/users";
-import type { AdminErrorCode, AdminResult } from "@/lib/errors/admin";
+import type { AdminResult } from "@/lib/errors/admin";
 import type { Subscription } from "@/types/subscribe";
 
-// Admin "Users" section (roadmap 5.1). Every action: requireAdmin → zod → Admin SDK → audit log.
-// Firestore rules don't apply to the Admin SDK, so these checks are the only protection.
+// Admin "Users" section (roadmap 5.1). Every action: adminAction (requireAdmin → zod) → Admin SDK → audit log.
 
 const users = () => adminDb.collection("users");
 const uidSchema = z.string().trim().min(1).max(128);
-
-class AdminActionError extends Error {
-  constructor(public code: AdminErrorCode) {
-    super(code);
-  }
-}
-
-/** requireAdmin + input validation + error mapping, shared by every action below. */
-async function adminAction<I, T>(
-  idToken: string,
-  schema: z.ZodType<I>,
-  input: unknown,
-  run: (adminUid: string, input: I) => Promise<T>,
-): Promise<{ ok: true; data: T } | { ok: false; error: AdminErrorCode }> {
-  const access = await requireAdmin(idToken);
-  if (!access.ok) return { ok: false, error: access.error };
-
-  const parsed = schema.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "INVALID_INPUT" };
-
-  try {
-    return { ok: true, data: await run(access.uid, parsed.data) };
-  } catch (error) {
-    if (error instanceof AdminActionError) return { ok: false, error: error.code };
-    if (isAuthNotFound(error)) return { ok: false, error: "NOT_FOUND" };
-    reportError(error, "admin action failed");
-    return { ok: false, error: "FAILED" };
-  }
-}
-
-function isAuthNotFound(error: unknown) {
-  return typeof error === "object" && error !== null && "code" in error && error.code === "auth/user-not-found";
-}
 
 async function authUsersByUid(uids: string[]): Promise<Map<string, UserRecord>> {
   if (uids.length === 0) return new Map();

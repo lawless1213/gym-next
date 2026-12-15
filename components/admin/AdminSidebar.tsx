@@ -28,7 +28,7 @@ export function AdminSidebar() {
   const { user } = useAuth();
 
   return (
-    <aside className="flex shrink-0 flex-col gap-4 border-b border-border bg-card p-4 md:sticky md:top-0 md:h-screen md:w-64 md:gap-6 md:border-r md:border-b-0 md:p-5">
+    <aside className="flex shrink-0 flex-col gap-4 border-b border-border bg-card p-4 lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:gap-6 lg:border-r lg:border-b-0 lg:p-5">
       <div className="flex items-center justify-between gap-3">
         <Link
           href="/admin"
@@ -39,7 +39,7 @@ export function AdminSidebar() {
             <span className="text-xs text-muted-foreground">{t("title")}</span>
           </span>
         </Link>
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <AdminActions />
         </div>
       </div>
@@ -47,8 +47,8 @@ export function AdminSidebar() {
       <nav
         ref={navRef}
         aria-label={t("navLabel")}
-        className="-mx-1 scrollbar-none overflow-x-auto md:mx-0 md:overflow-visible">
-        <ul className="flex gap-1 px-1 md:flex-col md:px-0">
+        className="-mx-1 scrollbar-none overflow-x-auto lg:mx-0 lg:overflow-visible">
+        <ul className="flex gap-1 px-1 lg:flex-col lg:px-0">
           {ADMIN_SECTIONS.map(({ key, href, icon: Icon }) => {
             const active = href === "/admin" ? pathname === href : pathname.startsWith(href);
             return (
@@ -75,7 +75,7 @@ export function AdminSidebar() {
         </ul>
       </nav>
 
-      <div className="mt-auto hidden flex-col gap-3 rounded-xl border border-border p-3 md:flex">
+      <div className="mt-auto hidden flex-col gap-3 rounded-xl border border-border p-3 lg:flex">
         <AdminActions />
         {user?.email && (
           <div className="flex min-w-0 flex-col">

@@ -1,5 +1,8 @@
 export const DIFFICULTY = ["beginner", "intermediate", "advanced"];
 export const EQUIPMENT_GROUPS = ["gym", "home-dumbbells", "bodyweight-only"];
+/** Catalog exercise equipment, from least to most: what the exercise needs at minimum (same keys as EQUIPMENT_GROUPS). */
+export const EXERCISE_EQUIPMENT = ["bodyweight-only", "home-dumbbells", "gym"] as const;
+export const EXERCISE_STATUSES = ["draft", "published", "archived"] as const;
 export const MUSCLE_GROUPS = [
   "abdominals",
   "biceps",

@@ -9,8 +9,10 @@ import { Toaster } from "@/components/widgets/Toaster/Toaster";
  * QueryProvider — admin data is other people's and must not stay on the device) and toasts.
  */
 export function AdminProviders({ children }: { children: React.ReactNode }) {
+  // Admin actions invalidate what they change, so cached data only goes stale through other admins or the app
+  // itself; 5 minutes keeps reopening a card or switching sections free of repeat requests.
   const [client] = useState(
-    () => new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, refetchOnWindowFocus: false } } }),
+    () => new QueryClient({ defaultOptions: { queries: { staleTime: 5 * 60_000, refetchOnWindowFocus: false } } }),
   );
   return (
     <QueryClientProvider client={client}>

@@ -7,6 +7,7 @@ import { AiExerciseResponseSchema, type AiExerciseResponse } from "@/lib/schemas
 import { withAiTry } from "@/lib/server/ai/guard";
 import { AIExerciseRequestSchema } from "@/lib/schemas/ai.schema";
 import { getAllExercises } from "@/lib/server/data/exercises";
+import { filterExercisesForAi } from "@/lib/domain/catalog";
 import { MUSCLE_GROUPS } from "@/data/exercise";
 import { getLocalizedText } from "@/lib/utils";
 import type { Locale } from "@/types/common";
@@ -34,7 +35,8 @@ export async function generateAiExercise(input: ExerciseInput) {
 
   return withAiTry(input.idToken, async (userId) => {
     const allExercises = await getAllExercises(userId);
-    const relevantExercises = filterRelevantExercises(allExercises, input.groups);
+    // Names to avoid repeating: every exercise for these muscles, whatever equipment it needs.
+    const relevantExercises = filterExercisesForAi(allExercises, input.groups);
     const existingNames = relevantExercises.map((ex) => getLocalizedText(ex.name, input.locale as Locale));
 
     for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
@@ -60,12 +62,6 @@ export async function generateAiExercise(input: ExerciseInput) {
 
     return { success: false, error: "AI_NOT_UNIQUE" } as const;
   });
-}
-
-function filterRelevantExercises(exercises: Exercise[], groups: string[]): Exercise[] {
-  if (groups.length === 0) return exercises;
-
-  return exercises.filter((ex) => groups.some((g) => ex.muscleGroup.toLowerCase().includes(g.toLowerCase())));
 }
 
 function normalize(name: string): string {

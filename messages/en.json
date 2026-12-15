@@ -865,7 +865,7 @@
       "INVALID_SESSION": "Your session has expired. Sign in again.",
       "FORBIDDEN": "This account has no admin rights.",
       "INVALID_INPUT": "Invalid data. Check the fields and try again.",
-      "NOT_FOUND": "User not found. They may have been deleted.",
+      "NOT_FOUND": "Not found. It may have been deleted.",
       "SELF_ACTION": "This can't be done to your own account.",
       "FAILED": "The action failed. Try again."
     },
@@ -955,9 +955,7 @@
           "cancel": "Cancel the subscription now? Premium access ends immediately.",
           "revokeAdmin": "Revoke admin rights?",
           "block": "Block sign-in? The user is also signed out on every device.",
-          "delete": "Delete the account and all of the user's data? This can't be undone.",
-          "yes": "Yes",
-          "no": "No"
+          "delete": "Delete the account and all of the user's data? This can't be undone."
         },
         "copyUid": "Copy uid",
         "uidCopied": "uid copied",
@@ -974,6 +972,128 @@
         "block": "Sign-in blocked",
         "unblock": "Sign-in unblocked",
         "delete": "Account deleted"
+      }
+    },
+    "confirm": {
+      "yes": "Yes",
+      "no": "No"
+    },
+    "catalog": {
+      "description": "Shared exercises every user sees. Drafts and the archive are visible only here.",
+      "new": "New exercise",
+      "search": "Search by name or id",
+      "muscleFilter": "Muscle group",
+      "muscleAll": "All muscles",
+      "filters": {
+        "all": "All",
+        "published": "Published",
+        "draft": "Drafts",
+        "archived": "Archive",
+        "needsFix": "Need fixes"
+      },
+      "status": {
+        "draft": "Draft",
+        "published": "Published",
+        "archived": "Archived"
+      },
+      "issues": {
+        "noEnglish": "no English name",
+        "plainText": "text not split by language",
+        "unknownMuscles": "unknown muscles",
+        "noMuscles": "no muscles set",
+        "noImage": "no image"
+      },
+      "needsFix": "Needs fixes: {list}",
+      "untitled": "Untitled",
+      "empty": "Nothing found.",
+      "retry": "Try again",
+      "updated": "Updated {date}",
+      "editor": {
+        "label": "Edit exercise",
+        "image": "Image",
+        "imageAlt": "Exercise image",
+        "addImage": "Add image",
+        "changeImage": "Change image",
+        "removeImage": "Remove",
+        "imageHint": "JPG, PNG or WebP up to 5 MB. It is compressed to a 1200 px WebP before upload.",
+        "imageTooLarge": "The file is larger than 5 MB.",
+        "imageWrongType": "Only JPG, PNG or WebP.",
+        "nameUk": "Name in Ukrainian",
+        "nameEn": "Name in English",
+        "descriptionUk": "Technique in Ukrainian",
+        "descriptionEn": "Technique in English",
+        "muscles": "Muscle groups",
+        "unknownMuscles": "The data has unknown muscle values ({list}). They will be removed on save.",
+        "equipment": "Minimum equipment",
+        "equipmentNone": "Not set",
+        "equipmentHint": "The AI won't suggest the exercise to people with less equipment. If not set, it fits any setup.",
+        "save": "Save",
+        "saveDraft": "Save draft",
+        "publish": "Publish",
+        "savePublish": "Save and publish",
+        "unpublish": "Unpublish",
+        "archive": "Archive",
+        "restore": "Restore from archive",
+        "cancel": "Cancel",
+        "id": "id {id}",
+        "confirmUnpublish": "Unpublish? The exercise disappears from the app catalog until it is published again.",
+        "confirmArchive": "Move to the archive? The exercise disappears from the app catalog, but past workouts and routines keep it.",
+        "back": "Back to list",
+        "close": "Close editor"
+      },
+      "errors": {
+        "nameUk": "Enter a Ukrainian name, 2 to 100 characters.",
+        "nameEn": "100 characters at most.",
+        "description": "1000 characters at most.",
+        "muscles": "Pick at least one muscle group."
+      },
+      "done": {
+        "created": "Exercise created as a draft",
+        "createdPublished": "Exercise created and published",
+        "saved": "Changes saved",
+        "savedPublished": "Changes saved, exercise published",
+        "published": "Exercise published",
+        "draft": "Exercise unpublished",
+        "archived": "Exercise moved to the archive",
+        "restored": "Exercise restored as a draft"
+      },
+      "equipmentFilter": "Equipment",
+      "equipmentAny": "Any equipment",
+      "equipmentNotSet": "Equipment not set",
+      "sortLabel": "Sort",
+      "sort": {
+        "name": "By name",
+        "updated": "Recently changed first",
+        "issues": "Issues first"
+      },
+      "table": {
+        "selectAll": "Select all shown",
+        "select": "Select: {name}",
+        "exercise": "Exercise",
+        "muscles": "Muscles",
+        "equipment": "Equipment",
+        "status": "Status",
+        "updated": "Changed"
+      },
+      "shown": "Showing {shown} of {total}",
+      "showMore": "Show {count} more",
+      "keysHint": "↑ ↓ on a name — move between exercises",
+      "pickHint": "Pick an exercise in the list to edit it.",
+      "notFound": "This exercise isn't in the catalog.",
+      "backToList": "Back to list",
+      "bulk": {
+        "label": "Actions for selected",
+        "selected": "{count} selected",
+        "equipment": "Equipment…",
+        "equipmentNone": "Not set",
+        "publish": "Publish",
+        "archive": "Archive",
+        "clear": "Clear selection",
+        "confirmPublish": "{count, plural, one {Publish # exercise?} other {Publish # exercises?}} Every user will see them.",
+        "confirmArchive": "{count, plural, one {Archive # exercise?} other {Archive # exercises?}} They disappear from the app catalog.",
+        "done": "{count, plural, one {Updated # exercise} other {Updated # exercises}}",
+        "partial": "Updated {updated} of {total}. The rest are no longer in the catalog and stay selected.",
+        "none": "Nothing selected"
       }
     }
   }
