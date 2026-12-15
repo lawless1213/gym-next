@@ -1,6 +1,7 @@
 // Grants or revokes the `admin` custom claim (checked by lib/server/auth/requireAdmin.ts).
 //   pnpm admin:set user@example.com            grant
 //   pnpm admin:set user@example.com --revoke   revoke
+//   pnpm admin:set <uid>                        by uid (when one email has several accounts, e.g. Google + password)
 // Also updates users/{uid}.account.role, the index the admin panel filters by.
 // Reads FIREBASE_PROJECT_ID / FIREBASE_CLIENT_EMAIL / FIREBASE_PRIVATE_KEY from .env.local (same service account as
 // the app). The user must sign out and in again (or wait up to an hour) for the new claim to reach their token.
@@ -10,7 +11,7 @@ import { FieldValue, getFirestore } from "firebase-admin/firestore";
 
 const [email, flag] = process.argv.slice(2);
 if (!email || (flag && flag !== "--revoke")) {
-  console.error("Usage: pnpm admin:set <email> [--revoke]");
+  console.error("Usage: pnpm admin:set <email|uid> [--revoke]");
   process.exit(1);
 }
 
@@ -25,7 +26,7 @@ const app = process.env.FIREBASE_AUTH_EMULATOR_HOST
     });
 
 const auth = getAuth(app);
-const user = await auth.getUserByEmail(email);
+const user = email.includes("@") ? await auth.getUserByEmail(email) : await auth.getUser(email);
 // setCustomUserClaims replaces all claims, so keep the others.
 const { admin: _previous, ...otherClaims } = user.customClaims ?? {};
 await auth.setCustomUserClaims(user.uid, flag === "--revoke" ? otherClaims : { ...otherClaims, admin: true });

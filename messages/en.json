@@ -1226,6 +1226,8 @@
         "doneExtend": "Premium extended",
         "notFound": "No account with this email. The person needs to sign up first."
       }
-    }
+    },
+    "sessionError": "The server couldn't verify the session. Sign out and in again; if that doesn't help, check the server's Firebase settings.",
+    "signedInAs": "Account: {email} · uid {uid}"
   }
 }

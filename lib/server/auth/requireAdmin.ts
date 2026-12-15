@@ -1,5 +1,6 @@
 import "server-only";
 import { adminAuth } from "@/lib/firebase/firebase-admin";
+import { reportError } from "@/lib/monitoring";
 
 export type AdminCheck = { ok: true; uid: string } | { ok: false; error: "INVALID_SESSION" | "FORBIDDEN" };
 
@@ -13,7 +14,13 @@ export async function requireAdmin(idToken: string): Promise<AdminCheck> {
     // checkRevoked: a revoked claim or disabled account must stop working at once.
     const decoded = await adminAuth.verifyIdToken(idToken, true);
     return decoded.admin === true ? { ok: true, uid: decoded.uid } : { ok: false, error: "FORBIDDEN" };
-  } catch {
+  } catch (error) {
+    // Expired / revoked tokens and disabled accounts are normal. Anything else (e.g. Admin SDK credentials for a
+    // different Firebase project than the client's) means the server can't check anyone: report it.
+    const code = typeof error === "object" && error && "code" in error ? String(error.code) : "";
+    if (!["auth/id-token-expired", "auth/id-token-revoked", "auth/user-disabled"].includes(code)) {
+      reportError(error, "requireAdmin: ID token check failed", { code });
+    }
     return { ok: false, error: "INVALID_SESSION" };
   }
 }

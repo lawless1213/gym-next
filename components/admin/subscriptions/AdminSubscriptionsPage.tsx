@@ -171,7 +171,7 @@ export function AdminSubscriptionsPage() {
                       className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 hover:bg-secondary/40 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none">
                       <span className="flex min-w-0 flex-[1_1_14rem] flex-col">
                         <span className="truncate font-semibold text-foreground">{row.email ?? row.uid}</span>
-                        <span className="truncate text-xs text-muted-foreground">{source(row)}</span>
+                        {row.source && <span className="truncate text-xs text-muted-foreground">{source(row)}</span>}
                       </span>
                       <span className="w-44 text-sm whitespace-nowrap text-muted-foreground">
                         {row.expiresAt === null

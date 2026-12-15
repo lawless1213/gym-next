@@ -12,7 +12,8 @@ import { AdminShell } from "./AdminShell";
 import { AnimatePresence } from "motion/react";
 import LoadingScreen from "@/components/widgets/LoadingScreen";
 
-type Access = "checking" | "granted" | "forbidden";
+/** `invalid`: the server couldn't verify the session at all (expired, or a server setup problem), not "no rights". */
+type Access = "checking" | "granted" | "forbidden" | "invalid";
 
 /**
  * Shows the admin UI only to accounts with the `admin` claim (checked on the server).
@@ -31,11 +32,16 @@ export function AdminGate({ children }: { children: React.ReactNode }) {
       .getIdToken(true)
       .then(checkAdminAccess)
       .then((result) => {
-        if (!cancelled) setAccess({ uid: user.uid, value: result.ok ? "granted" : "forbidden" });
+        if (!cancelled) {
+          setAccess({
+            uid: user.uid,
+            value: result.ok ? "granted" : result.error === "INVALID_SESSION" ? "invalid" : "forbidden",
+          });
+        }
       })
       .catch((error: unknown) => {
         reportError(error, "admin access check failed");
-        if (!cancelled) setAccess({ uid: user.uid, value: "forbidden" });
+        if (!cancelled) setAccess({ uid: user.uid, value: "invalid" });
       });
     return () => {
       cancelled = true;
@@ -75,7 +81,13 @@ export function AdminGate({ children }: { children: React.ReactNode }) {
             </>
           ) : (
             <>
-              <p className="text-foreground">{t("forbidden")}</p>
+              <p className="text-foreground">{t(status === "invalid" ? "sessionError" : "forbidden")}</p>
+              {/* Which account this is: with several sign-in methods one email can be two accounts (two uids). */}
+              {user && (
+                <p className="max-w-full text-xs break-all text-muted-foreground select-all">
+                  {t("signedInAs", { email: user.email ?? "—", uid: user.uid })}
+                </p>
+              )}
               <Link
                 href="/home"
                 className={buttonVariants({ variant: "secondary" })}>
