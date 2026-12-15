@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { AdminPage } from "@/components/admin/AdminPage";
+import { AdminAdminsPage } from "@/components/admin/admins/AdminAdminsPage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("admin");
@@ -8,5 +8,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <AdminPage section="admins" />;
+  return <AdminAdminsPage />;
 }
