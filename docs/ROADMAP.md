@@ -166,7 +166,10 @@ Order: 5.1 → 5.2 → 5.3 → 5.4 → 5.5 (users and catalog remove manual work
   - `lib/admin/admins.ts` (+ tests), `lib/server/actions/admin/admins.ts`, `components/admin/admins/*`, `hooks/admin/useAdminAdmins.ts`; Users-card actions now also refresh the admin list and the log.
   - Deploy: `firebase deploy --only firestore:indexes`.
   - Checked with the local harness (fake data): list, grant, revoke with confirmation, log text, type / user filters, invalid user input, phone layout.
-- [ ] 5.6 Subscriptions (after 4.1): webhook event log, failed payments, refunds. Until then subscriptions are a filter in 5.1.
+- [ ] 5.6 Subscriptions. Manual part done 2026-12-15; payments part after 4.1: webhook event log, failed payments, refunds.
+  - `/admin/subscriptions`: counters (active Premium, ending within 7 days, granted by hand this month — from the audit log, ended in the last 30 days), search, tabs Active (incl. ending soon) / Ending soon / Ended / All with counts, rows with source + reason, end date and state; a row opens the user's card (`/admin/users?q=<email>&uid=…`, the users page now takes `?q=`). Grant form by email (period, reason; extends an active subscription like the card; "no account with this email" is its own message).
+  - `listSubscriptions` loads everyone with a plan (`subscribed.plan in [...]`) at once — fine for manual grants; page it like the users list once payments bring many subscribers. `grantPremiumByEmail` and the card's `grantPremium` share `grantPremiumTo` (`lib/server/admin/premium.ts`). Shapes and states in `lib/admin/subscriptions.ts` (+ tests); periods and reasons shared with the user card.
+  - No start date column yet: `subscribed` has no `startedAt`; add it with payments (4.1).
 - [ ] 5.7 e2e: seed an admin user in the emulator; non-admin gets no data from admin actions; grant Premium → user sees Premium.
 
 ## Target structure (FSD-lite)

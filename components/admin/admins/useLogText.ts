@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { isKnownAction, type AdminLogEntry } from "@/lib/admin/admins";
+import { isPremiumReason } from "@/lib/admin/subscriptions";
 
-const REASONS = ["tester", "compensation", "gift", "other"];
 const STATUSES = ["draft", "published", "archived"];
 const EQUIPMENT = ["bodyweight-only", "home-dumbbells", "gym"];
 
@@ -27,7 +27,7 @@ export function useLogText() {
     const d = entry.details;
     const parts: string[] = [];
     if (typeof d.days === "number") parts.push(t("details.days", { count: d.days }));
-    if (typeof d.note === "string" && d.note) parts.push(REASONS.includes(d.note) ? tReasons(d.note) : d.note);
+    if (typeof d.note === "string" && d.note) parts.push(isPremiumReason(d.note) ? tReasons(d.note) : d.note);
     if (typeof d.tries === "number") parts.push(t("details.tries", { count: d.tries }));
     if (typeof d.status === "string" && STATUSES.includes(d.status)) {
       parts.push(t("details.status", { status: tStatus(d.status) }));
