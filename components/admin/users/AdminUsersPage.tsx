@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Tabs } from "@/components/shared/Tabs";
 import { Input } from "@/components/shared/form/Input";
@@ -21,7 +21,6 @@ const SEARCH_DELAY_MS = 300;
 export function AdminUsersPage() {
   const t = useTranslations("admin");
   const errorMessage = useAdminErrorMessage();
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { user: me } = useAuth();
@@ -44,7 +43,9 @@ export function AdminUsersPage() {
     if (uid) params.set("uid", uid);
     else params.delete("uid");
     const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    // History API instead of router.replace: Next keeps useSearchParams in sync without asking the server for the
+    // page again (router.replace re-requested the RSC payload on every open/close).
+    window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
   };
 
   return (
