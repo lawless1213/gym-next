@@ -2,21 +2,9 @@ import "server-only";
 import { FieldValue } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/firebase-admin";
 import { reportError } from "@/lib/monitoring";
+import { adminLogType, type AdminAction } from "@/lib/admin/admins";
 
-export type AdminAction =
-  | "subscription.grant"
-  | "subscription.extend"
-  | "subscription.cancel"
-  | "ai.resetDaily"
-  | "ai.restoreFreeTries"
-  | "access.grantAdmin"
-  | "access.revokeAdmin"
-  | "access.disable"
-  | "access.enable"
-  | "account.delete"
-  | "catalog.create"
-  | "catalog.update"
-  | "catalog.status";
+export type { AdminAction };
 
 /**
  * Audit log of admin actions (roadmap 5.5): `adminLog/{id}`, closed to clients by firestore.rules.
@@ -35,7 +23,13 @@ export async function logAdminAction(entry: {
   try {
     await adminDb
       .collection("adminLog")
-      .add({ ...entry, details: entry.details ?? {}, createdAt: FieldValue.serverTimestamp() });
+      // `type` (the action's group) is what the log filter in /admin/admins queries.
+      .add({
+        ...entry,
+        type: adminLogType(entry.action),
+        details: entry.details ?? {},
+        createdAt: FieldValue.serverTimestamp(),
+      });
   } catch (error) {
     // The change itself already happened; a missing log line must not turn it into an error for the admin.
     reportError(error, "logAdminAction failed", { action: entry.action });

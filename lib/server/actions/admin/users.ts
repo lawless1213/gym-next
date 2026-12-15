@@ -6,6 +6,7 @@ import type { UserRecord } from "firebase-admin/auth";
 import { adminAuth, adminDb } from "@/lib/firebase/firebase-admin";
 import { AdminActionError, adminAction, isAuthNotFound } from "@/lib/server/admin/action";
 import { logAdminAction } from "@/lib/server/admin/log";
+import { setAdminRights } from "@/lib/server/admin/access";
 import { deleteUserDataByUid } from "@/lib/server/data/userData";
 import { cancelSubscription, grantManualPremium, isSubscriptionActive, parseSubscription } from "@/lib/subscription";
 import { FREE_AI_TRIES } from "@/lib/schemas/subscription.schema";
@@ -210,13 +211,7 @@ const flagSchema = z.object({ uid: uidSchema, value: z.boolean() });
 export async function setAdmin(idToken: string, input: z.input<typeof flagSchema>): Promise<AdminResult> {
   const result = await adminAction(idToken, flagSchema, input, async (adminUid, { uid, value }) => {
     if (uid === adminUid) throw new AdminActionError("SELF_ACTION");
-    const user = await adminAuth.getUser(uid);
-    // setCustomUserClaims replaces all claims, so keep the others.
-    const { admin: _previous, ...otherClaims } = user.customClaims ?? {};
-    await adminAuth.setCustomUserClaims(uid, value ? { ...otherClaims, admin: true } : otherClaims);
-    await users()
-      .doc(uid)
-      .set({ account: { role: value ? "admin" : null } }, { merge: true });
+    await setAdminRights(adminUid, uid, value);
     await logAdminAction({ adminUid, action: value ? "access.grantAdmin" : "access.revokeAdmin", targetUid: uid });
   });
   return result.ok ? { ok: true } : result;
