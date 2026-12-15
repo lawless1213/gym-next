@@ -97,6 +97,6 @@ service cloud.firestore {
       }
     }
 
-    // Everything else is denied by default, including adminLog (written only by the Admin SDK).
+    // Everything else is denied by default, including adminLog and aiStats (written only by the Admin SDK).
   }
 }

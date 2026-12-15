@@ -4,6 +4,8 @@ import { isSubscriptionActive, parseSubscription } from "@/lib/subscription";
 import { FieldValue } from "firebase-admin/firestore";
 import { reportError } from "@/lib/monitoring";
 import type { AiErrorCode, AiFailure } from "@/lib/errors/ai";
+import { after } from "next/server";
+import { aiStatsDay, aiStatsIncrements, mapLeaves, type AiRequestType, type AiStatsEvent } from "@/lib/domain/aiStats";
 
 import { PREMIUM_DAILY_AI_LIMIT } from "@/lib/config/aiLimits";
 
@@ -90,29 +92,68 @@ async function refundAiTry(reservation: Reservation): Promise<void> {
 type Failure = AiFailure;
 
 /**
+ * Adds one request to today's `aiStats/{day}` (lib/domain/aiStats.ts). Runs after the response is sent (`after`), so
+ * it adds no latency, and never throws: statistics must not break an AI request.
+ */
+function recordAiStats(event: AiStatsEvent) {
+  after(async () => {
+    try {
+      const increments = mapLeaves(aiStatsIncrements(event), (n) => FieldValue.increment(n));
+      await adminDb
+        .collection("aiStats")
+        .doc(aiStatsDay())
+        .set({ ...increments, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    } catch (error) {
+      reportError(error, "recordAiStats failed", { type: event.type, kind: event.kind });
+    }
+  });
+}
+
+/**
  * Runs an AI action under the try/limit policy:
  * reserve → run → refund if the run failed or threw. Always returns current `freeAiTries`.
  * Validate input BEFORE calling this so invalid requests are never charged.
+ * `type` labels the request in the daily AI statistics.
  */
 export async function withAiTry<T extends { success: true } | Failure>(
   idToken: string,
+  type: AiRequestType,
   run: (userId: string) => Promise<T>,
 ): Promise<(T | Failure) & { freeAiTries: number }> {
   const reserved = await reserveAiTry(idToken);
-  if (!reserved.ok) return { success: false, error: reserved.error, freeAiTries: reserved.freeAiTries };
+  if (!reserved.ok) {
+    if (reserved.error === "NO_FREE_TRIES" || reserved.error === "AI_DAILY_LIMIT") {
+      recordAiStats({ kind: "limit", type, error: reserved.error });
+    }
+    return { success: false, error: reserved.error, freeAiTries: reserved.freeAiTries };
+  }
 
   const { reservation } = reserved;
   const refundedTries = reservation.kind === "free" ? reserved.freeAiTries + 1 : reserved.freeAiTries;
+  const started = Date.now();
+  const ran = (ok: boolean, error?: AiErrorCode) =>
+    recordAiStats({
+      kind: "ran",
+      type,
+      plan: reservation.kind,
+      uid: reservation.userId,
+      ok,
+      error,
+      durationMs: Date.now() - started,
+    });
 
   try {
     const result = await run(reservation.userId);
     if (!result.success) {
+      ran(false, result.error);
       await refundAiTry(reservation);
       return { ...result, freeAiTries: refundedTries };
     }
+    ran(true);
     return { ...result, freeAiTries: reserved.freeAiTries };
   } catch (error) {
     reportError(error, "AI action failed");
+    ran(false, "AI_FAILED");
     await refundAiTry(reservation);
     return { success: false, error: "AI_FAILED", freeAiTries: refundedTries };
   }

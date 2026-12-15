@@ -37,7 +37,7 @@ export async function generateAiRoutine(input: RoutineInput) {
   }
   input = { ...input, ...parsed.data };
 
-  return withAiTry(input.idToken, async (userId) => {
+  return withAiTry(input.idToken, "routine", async (userId) => {
     const allExercises = await getAllExercises(userId);
     const relevantExercises = filterExercisesForAi(allExercises, input.groups, input.equipment);
 
