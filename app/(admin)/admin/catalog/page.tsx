@@ -1,6 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { AdminPage } from "@/components/admin/AdminPage";
+import { AdminCatalogPage } from "@/components/admin/catalog/AdminCatalogPage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("admin");
@@ -8,5 +9,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-  return <AdminPage section="catalog" />;
+  // AdminCatalogPage reads ?id= (the open exercise) with useSearchParams.
+  return (
+    <Suspense>
+      <AdminCatalogPage />
+    </Suspense>
+  );
 }

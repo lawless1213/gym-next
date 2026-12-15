@@ -17,7 +17,7 @@ type ConfirmButtonProps = {
  * stack, and an inline question keeps the context of the card it belongs to.
  */
 export function ConfirmButton({ label, question, onConfirm, disabled, tone = "default" }: ConfirmButtonProps) {
-  const t = useTranslations("admin.users.card.confirm");
+  const t = useTranslations("admin.confirm");
   const [asking, setAsking] = useState(false);
   const toneClass = tone === "danger" ? "text-destructive" : tone === "warning" ? "text-amber-500" : undefined;
 
