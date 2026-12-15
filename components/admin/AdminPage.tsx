@@ -1,43 +1,45 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { LogoMark } from "@/components/widgets/Logo";
-import { AdminActions } from "./AdminActions";
+import type { AdminSection } from "./adminNav";
 
-// Placeholder (roadmap 3.14): sections to build; each will load data through a requireAdmin-guarded server action.
-const SECTIONS = ["catalog", "users", "ai"] as const;
-
-export function AdminPage() {
+/**
+ * Placeholder for an admin section (roadmap Stage 5): title, what the page is for and what it will hold.
+ * Each section gets its real content later, loaded through requireAdmin-guarded server actions.
+ */
+export function AdminPage({ section }: { section: AdminSection }) {
   const t = useTranslations("admin");
+  // Messages hold strings only, so the list is an object keyed "1", "2", … in display order.
+  const planned = Object.values(t.raw(`pages.${section}.planned`) as Record<string, string>);
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 p-6">
-      <header className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/home"
-            aria-label="NextForma">
-            <LogoMark className="size-9" />
-          </Link>
-          <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">{t("title")}</h1>
-            <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
-          </div>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+      <header className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            {t(`nav.${section}`)}
+          </h1>
+          <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-muted-foreground">
+            {t("soon")}
+          </span>
         </div>
-        <AdminActions />
+        <p className="max-w-[65ch] text-sm text-muted-foreground sm:text-base">{t(`pages.${section}.description`)}</p>
       </header>
 
-      <ul className="grid gap-3 sm:grid-cols-3">
-        {SECTIONS.map((section) => (
-          <li
-            key={section}
-            className="flex flex-col gap-1 rounded-xl bg-card p-5 ring-1 ring-border">
-            <h2 className="font-semibold text-foreground">{t(`sections.${section}`)}</h2>
-            <p className="text-sm text-muted-foreground">{t("soon")}</p>
-          </li>
-        ))}
-      </ul>
+      <section
+        aria-labelledby="admin-planned"
+        className="rounded-xl bg-card p-5 ring-1 ring-border">
+        <h2
+          id="admin-planned"
+          className="mb-3 font-semibold text-foreground">
+          {t("planned")}
+        </h2>
+        <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground marker:text-primary">
+          {planned.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

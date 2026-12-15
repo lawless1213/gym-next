@@ -23,7 +23,13 @@ export type Subscription = {
   /** Epoch ms; null for lifetime or no subscription. Stored as a Firestore Timestamp. */
   expiresAt: number | null;
   freeAiTries: number;
+  /** Who granted it: an admin by hand (admin panel) or a payment (roadmap 4.1). Null for no subscription. */
+  source: SubscriptionSource | null;
+  /** Admin's reason for a manual grant ("tester", "compensation", …); null otherwise. */
+  note: string | null;
 };
+
+export type SubscriptionSource = "manual" | "payment";
 
 /** What the UI reads: stored data + `isActive` derived by `isSubscriptionActive`. */
 export type UserSubscription = Subscription & { isActive: boolean };

@@ -1,9 +1,10 @@
 "use server";
 
 import { FieldValue } from "firebase-admin/firestore";
-import { adminAuth, adminBucket, adminDb } from "@/lib/firebase/firebase-admin";
+import { adminAuth, adminDb } from "@/lib/firebase/firebase-admin";
 import { DEFAULT_SUBSCRIPTION } from "@/lib/subscription";
-import { reportError } from "@/lib/monitoring";
+import { accountIndexFrom } from "@/lib/userAccount";
+import { deleteUserDataByUid } from "@/lib/server/data/userData";
 
 export type InitUserDocResult = { ok: true; created: boolean } | { ok: false; error: "INVALID_SESSION" };
 
@@ -15,11 +16,14 @@ export async function initUserDoc(idToken: string): Promise<InitUserDocResult> {
   let uid: string;
   let name: string | undefined;
   let picture: string | undefined;
+  let account: ReturnType<typeof accountIndexFrom>;
   try {
     const decoded = await adminAuth.verifyIdToken(idToken);
     uid = decoded.uid;
     name = typeof decoded.name === "string" ? decoded.name : undefined;
     picture = decoded.picture;
+    // A disabled account can't get a token, so `disabled` is always false here.
+    account = accountIndexFrom({ email: decoded.email, admin: decoded.admin });
   } catch {
     return { ok: false, error: "INVALID_SESSION" };
   }
@@ -35,14 +39,24 @@ export async function initUserDoc(idToken: string): Promise<InitUserDocResult> {
         avatarUrl: picture ?? "",
         createdAt: FieldValue.serverTimestamp(),
         subscribed: DEFAULT_SUBSCRIPTION,
+        account,
       });
       return true;
     }
 
+    // Keep the admin search index in sync with Auth (email changes, admin claim set by `pnpm admin:set`).
+    // `account.disabled` is left alone: only admin actions change it.
+    const updates: Record<string, unknown> = {
+      "account.email": account.email,
+      "account.emailLower": account.emailLower,
+      "account.role": account.role,
+    };
+    if (snap.get("account.disabled") == null) updates["account.disabled"] = false;
     // Doc exists (e.g. created by an older client) but has no subscription — initialise it.
-    if (snap.get("subscribed") == null) {
-      tx.update(userRef, { subscribed: DEFAULT_SUBSCRIPTION });
-    }
+    if (snap.get("subscribed") == null) updates.subscribed = DEFAULT_SUBSCRIPTION;
+    // Older docs without createdAt would drop out of the admin list (it is ordered by createdAt).
+    if (snap.get("createdAt") == null) updates.createdAt = FieldValue.serverTimestamp();
+    tx.update(userRef, updates);
     return false;
   });
 
@@ -73,13 +87,6 @@ export async function deleteUserData(idToken: string): Promise<DeleteUserDataRes
     return { ok: false, error: "REAUTH_REQUIRED" };
   }
 
-  await adminDb.recursiveDelete(adminDb.collection("users").doc(uid));
-
-  try {
-    await adminBucket().deleteFiles({ prefix: `users/${uid}/` });
-  } catch (error) {
-    reportError(error, "deleteUserData: failed to delete Storage files");
-  }
-
+  await deleteUserDataByUid(uid);
   return { ok: true };
 }

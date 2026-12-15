@@ -27,6 +27,13 @@ export const queryKeys = {
       ["records", userId, { period, exerciseIds }] as const,
   },
 
+  /** Admin panel (in-memory cache only, see AdminProviders). */
+  admin: {
+    users: () => ["admin", "users"] as const,
+    userList: (filter: string, query: string) => ["admin", "users", "list", { filter, query }] as const,
+    user: (uid: string) => ["admin", "users", "detail", uid] as const,
+  },
+
   progress: {
     all: (userId: string | undefined) => ["progress", userId] as const,
     last: (userId: string | undefined, amount: number) => ["progress", userId, { amount }] as const,

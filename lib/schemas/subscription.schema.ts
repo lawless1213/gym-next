@@ -21,4 +21,6 @@ export const subscriptionSchema = z.object({
   status: z.preprocess(normalizedString, z.enum(["none", "trialing", "active", "past_due", "canceled"])).catch("none"),
   expiresAt: epochMs.catch(null),
   freeAiTries: z.number().int().min(0).catch(0),
+  source: z.preprocess(normalizedString, z.enum(["manual", "payment"]).nullable()).catch(null),
+  note: z.string().trim().max(100).nullable().catch(null),
 });
