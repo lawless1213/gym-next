@@ -6,7 +6,8 @@ export const useCommonExercises = () => {
   return useQuery({
     queryKey: queryKeys.commonExercises(),
     queryFn: () => getCommonExercises(),
-    staleTime: 1000 * 60 * 60 * 24, // 24 hour
+    // Edited in the admin panel (roadmap 5.2): changes reach users within an hour.
+    staleTime: 1000 * 60 * 60, // 1 hour
   });
 };
 

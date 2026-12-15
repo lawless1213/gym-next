@@ -6,6 +6,7 @@ import { AiRoutineResponseSchema } from "@/lib/schemas/ai-response.schema";
 import { withAiTry } from "@/lib/server/ai/guard";
 import { AIRoutineRequestSchema } from "@/lib/schemas/ai.schema";
 import { getAllExercises } from "@/lib/server/data/exercises";
+import { filterExercisesForAi } from "@/lib/domain/catalog";
 import { MUSCLE_GROUPS } from "@/data/exercise";
 import type { Exercise } from "@/types";
 import { getLocalizedText, toLocalizedText } from "@/lib/utils";
@@ -38,7 +39,7 @@ export async function generateAiRoutine(input: RoutineInput) {
 
   return withAiTry(input.idToken, async (userId) => {
     const allExercises = await getAllExercises(userId);
-    const relevantExercises = filterRelevantExercises(allExercises, input.groups);
+    const relevantExercises = filterExercisesForAi(allExercises, input.groups, input.equipment);
 
     const prompt = buildPrompt(input, relevantExercises);
 
@@ -86,11 +87,6 @@ export async function generateAiRoutine(input: RoutineInput) {
       summary: result.data.summary,
     };
   });
-}
-
-function filterRelevantExercises(exercises: Exercise[], groups: string[]): Exercise[] {
-  if (groups.length === 0) return exercises;
-  return exercises.filter((ex) => groups.some((g) => ex.muscleGroup.toLowerCase().includes(g.toLowerCase())));
 }
 
 function normalize(name: string): string {

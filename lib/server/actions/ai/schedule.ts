@@ -6,6 +6,7 @@ import { AiScheduleResponseSchema, type AiScheduleDay } from "@/lib/schemas/ai-r
 import { withAiTry } from "@/lib/server/ai/guard";
 import { AIScheduleRequestSchema } from "@/lib/schemas/ai.schema";
 import { getAllExercises } from "@/lib/server/data/exercises";
+import { filterExercisesForAi } from "@/lib/domain/catalog";
 import { getUserRoutines } from "@/lib/server/data/routines";
 import { MUSCLE_GROUPS } from "@/data/exercise";
 import { weekDays } from "@/types";
@@ -42,7 +43,7 @@ export async function generateAiSchedule(input: ScheduleInput) {
   return withAiTry(input.idToken, async (userId) => {
     const [allExercises, existingRoutines] = await Promise.all([getAllExercises(userId), getUserRoutines(userId)]);
 
-    const relevantExercises = filterRelevantExercises(allExercises, input.groups);
+    const relevantExercises = filterExercisesForAi(allExercises, input.groups, input.equipment);
     const restDays = input.preferredRestDays ?? [];
 
     const prompt = buildPrompt(input, relevantExercises, existingRoutines, restDays);
@@ -124,11 +125,6 @@ function createEmptySchedule(): ScheduleMap {
     acc[day] = [];
     return acc;
   }, {} as ScheduleMap);
-}
-
-function filterRelevantExercises(exercises: Exercise[], groups: string[]): Exercise[] {
-  if (groups.length === 0) return exercises;
-  return exercises.filter((ex) => groups.some((g) => ex.muscleGroup.toLowerCase().includes(g.toLowerCase())));
 }
 
 function normalize(name: string): string {
