@@ -22,7 +22,7 @@ export async function sendChatMessage(idToken: string, history: ChatMessage[], n
   }
   const { history: recentHistory, message } = parsed.data;
 
-  return withAiTry(idToken, () =>
+  return withAiTry(idToken, "chat", () =>
     generateChatText({
       contents: [
         ...recentHistory.map((msg) => ({ role: msg.role, parts: [{ text: msg.text }] })),

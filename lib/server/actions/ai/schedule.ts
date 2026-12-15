@@ -40,7 +40,7 @@ export async function generateAiSchedule(input: ScheduleInput) {
   }
   input = { ...input, ...parsed.data };
 
-  return withAiTry(input.idToken, async (userId) => {
+  return withAiTry(input.idToken, "schedule", async (userId) => {
     const [allExercises, existingRoutines] = await Promise.all([getAllExercises(userId), getUserRoutines(userId)]);
 
     const relevantExercises = filterExercisesForAi(allExercises, input.groups, input.equipment);

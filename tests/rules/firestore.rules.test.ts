@@ -191,4 +191,10 @@ describe("default deny", () => {
     await assertFails(getDocs(collection(admin, "adminLog")));
     await assertFails(setDoc(doc(admin, "adminLog/x"), { action: "fake" }));
   });
+
+  it("aiStats is closed to every client, admins included (Admin SDK only)", async () => {
+    const admin = env.authenticatedContext("alice", { admin: true }).firestore();
+    await assertFails(getDoc(doc(admin, "aiStats/2026-12-15")));
+    await assertFails(setDoc(doc(alice(), "aiStats/2026-12-15"), { ok: 1 }));
+  });
 });

@@ -33,7 +33,7 @@ export async function generateAiExercise(input: ExerciseInput) {
   }
   input = { ...input, ...parsed.data };
 
-  return withAiTry(input.idToken, async (userId) => {
+  return withAiTry(input.idToken, "exercise", async (userId) => {
     const allExercises = await getAllExercises(userId);
     // Names to avoid repeating: every exercise for these muscles, whatever equipment it needs.
     const relevantExercises = filterExercisesForAi(allExercises, input.groups);
