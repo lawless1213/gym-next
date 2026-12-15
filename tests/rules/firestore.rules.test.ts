@@ -52,6 +52,12 @@ describe("exercises (public catalog)", () => {
     await assertFails(setDoc(doc(alice(), "exercises/new"), { name: "New" }));
     await assertFails(deleteDoc(doc(alice(), "exercises/bench")));
   });
+
+  it("admins can't write from the client either (the admin panel uses the Admin SDK)", async () => {
+    const admin = env.authenticatedContext("alice", { admin: true }).firestore();
+    await assertFails(setDoc(doc(admin, "exercises/new"), { name: { uk: "Жим" }, status: "draft" }));
+    await assertFails(updateDoc(doc(admin, "exercises/bench"), { status: "archived" }));
+  });
 });
 
 describe("users/{uid} document", () => {

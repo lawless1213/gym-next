@@ -66,6 +66,22 @@ describe("preview/** (catalog images)", () => {
     await assertFails(uploadBytes(ref(alice(), "preview/new.png"), png(), image));
     await assertFails(deleteObject(ref(alice(), "preview/bench.png")));
   });
+
+  it("admins can upload images to preview/catalog/ only, and can't delete", async () => {
+    const admin = env.authenticatedContext("alice", { admin: true }).storage();
+    await assertSucceeds(uploadBytes(ref(admin, "preview/catalog/new.webp"), png(), { contentType: "image/webp" }));
+    await assertFails(uploadBytes(ref(admin, "preview/new.png"), png(), image));
+    await assertFails(
+      uploadBytes(ref(admin, "preview/catalog/x.js"), png(), { contentType: "application/javascript" }),
+    );
+    await assertFails(uploadBytes(ref(admin, "preview/catalog/big.png"), png(5 * 1024 * 1024), image));
+    await assertFails(deleteObject(ref(admin, "preview/bench.png")));
+  });
+
+  it("non-admins can't upload to preview/catalog/", async () => {
+    await assertFails(uploadBytes(ref(alice(), "preview/catalog/new.png"), png(), image));
+    await assertFails(uploadBytes(ref(guest(), "preview/catalog/new.png"), png(), image));
+  });
 });
 
 describe("default deny", () => {

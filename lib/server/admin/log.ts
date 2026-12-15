@@ -13,17 +13,23 @@ export type AdminAction =
   | "access.revokeAdmin"
   | "access.disable"
   | "access.enable"
-  | "account.delete";
+  | "account.delete"
+  | "catalog.create"
+  | "catalog.update"
+  | "catalog.status";
 
 /**
  * Audit log of admin actions (roadmap 5.5): `adminLog/{id}`, closed to clients by firestore.rules.
- * Call after the change succeeded. Uids only, plus the details the action needs (period, reason) — no emails or
+ * Call after the change succeeded. Ids only, plus the details the action needs (period, reason) — no emails or
  * other personal data, so the log can outlive deleted accounts.
  */
 export async function logAdminAction(entry: {
   adminUid: string;
   action: AdminAction;
-  targetUid: string;
+  /** The user the action changed (Users section)… */
+  targetUid?: string;
+  /** …or the catalog exercise (Catalog section). */
+  targetExerciseId?: string;
   details?: Record<string, string | number | boolean | null>;
 }): Promise<void> {
   try {
