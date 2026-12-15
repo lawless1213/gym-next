@@ -1095,6 +1095,90 @@
         "partial": "Updated {updated} of {total}. The rest are no longer in the catalog and stay selected.",
         "none": "Nothing selected"
       }
+    },
+    "admins": {
+      "description": "Who can open the admin panel and what they changed.",
+      "list": {
+        "title": "Admins",
+        "you": "you",
+        "script": "admin:set script",
+        "meta": "Granted by: {by} · since {since}",
+        "noClaim": "No claim in Auth: this account can't open the admin panel",
+        "revoke": "Revoke rights",
+        "confirmRevoke": "Revoke admin rights from {email}? The account is signed out on every device at once.",
+        "metaBy": "Granted by: {by}"
+      },
+      "add": {
+        "title": "Add an admin",
+        "email": "Email of an existing account",
+        "hint": "Admins see every user's data and change subscriptions and the catalog. The rights work after the next sign-in.",
+        "submit": "Grant admin rights",
+        "invalid": "Enter a valid email."
+      },
+      "done": {
+        "granted": "Admin rights granted",
+        "revoked": "Admin rights revoked, account signed out"
+      },
+      "log": {
+        "title": "Audit log",
+        "type": "Action type",
+        "typeAll": "All actions",
+        "types": {
+          "subscription": "Subscriptions",
+          "ai": "AI limits",
+          "access": "Access",
+          "account": "Accounts",
+          "catalog": "Catalog"
+        },
+        "admin": "Admin",
+        "adminAll": "All admins",
+        "user": "User: email or uid",
+        "userInvalid": "Enter an email or a uid.",
+        "when": "When",
+        "who": "Admin",
+        "action": "Action",
+        "what": "Details",
+        "by": "Admin: {admin}",
+        "empty": "No entries.",
+        "retry": "Try again",
+        "loadMore": "Show more",
+        "deletedUser": "deleted account {uid}…",
+        "exercise": "“{name}”",
+        "unknownExercise": "exercise {id}",
+        "actions": {
+          "subscription": {
+            "grant": "Granted Premium",
+            "extend": "Extended Premium",
+            "cancel": "Cancelled subscription"
+          },
+          "ai": {
+            "resetDaily": "Reset daily AI limit",
+            "restoreFreeTries": "Restored free tries"
+          },
+          "access": {
+            "grantAdmin": "Granted admin rights",
+            "revokeAdmin": "Revoked admin rights",
+            "disable": "Blocked sign-in",
+            "enable": "Unblocked sign-in"
+          },
+          "account": {
+            "delete": "Deleted account"
+          },
+          "catalog": {
+            "create": "Created exercise",
+            "update": "Edited exercise",
+            "status": "Changed exercise status"
+          }
+        },
+        "details": {
+          "days": "{count, plural, one {# day} other {# days}}",
+          "tries": "{count, plural, one {# try} other {# tries}}",
+          "status": "status: {status}",
+          "equipment": "equipment: {equipment}",
+          "equipmentNone": "not set",
+          "bulk": "in bulk"
+        }
+      }
     }
   }
 }

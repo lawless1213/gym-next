@@ -33,6 +33,10 @@ export const queryKeys = {
     userList: (filter: string, query: string) => ["admin", "users", "list", { filter, query }] as const,
     user: (uid: string) => ["admin", "users", "detail", uid] as const,
     catalog: () => ["admin", "catalog"] as const,
+    admins: () => ["admin", "admins"] as const,
+    log: () => ["admin", "log"] as const,
+    logList: (filters: { type: string | null; adminUid: string | null; user: string }) =>
+      ["admin", "log", "list", filters] as const,
   },
 
   progress: {
