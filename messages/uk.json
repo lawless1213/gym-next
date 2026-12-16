@@ -308,6 +308,29 @@
     "list": {
       "recentTitle": "Останні тренування",
       "exercises": "вправ"
+    },
+    "muscles": {
+      "title": "Натреновані м'язи",
+      "ranges": {
+        "week": "7 днів",
+        "month": "30 днів"
+      },
+      "empty": "За цей період тренувань немає.",
+      "legend": "Підходів на м'яз",
+      "legendHeavy": "{from}+ підходів",
+      "sets": "{count, plural, one {# підхід} few {# підходи} many {# підходів} other {# підходу}}",
+      "untrained": {
+        "week": "За 7 днів без тренування: {regions}.",
+        "month": "За 30 днів без тренування: {regions}."
+      },
+      "regions": {
+        "chest": "груди",
+        "back": "спина",
+        "shoulders": "плечі",
+        "arms": "руки",
+        "core": "прес",
+        "legs": "ноги"
+      }
     }
   },
   "stats": {

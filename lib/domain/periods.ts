@@ -1,6 +1,6 @@
 // Pure date ranges for history queries (no Firebase). Weeks start on Monday, local time.
 
-export type HistoryPeriod = "week" | "prev-week" | "current-week" | "month" | "year";
+export type HistoryPeriod = "week" | "prev-week" | "current-week" | "30-days" | "month" | "year";
 
 function startOfDay(date: Date, offsetDays = 0): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + offsetDays);
@@ -17,6 +17,8 @@ export function getHistoryRange(period: HistoryPeriod, now: Date = new Date()): 
       const offsetFromMonday = jsDay === 0 ? 6 : jsDay - 1;
       return { from: startOfDay(now, -offsetFromMonday), to: now };
     }
+    case "30-days":
+      return { from: startOfDay(now, -30), to: now };
     case "month":
       return { from: new Date(now.getFullYear(), now.getMonth(), 1), to: now };
     case "year":

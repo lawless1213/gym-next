@@ -1,16 +1,21 @@
 import { IconClock, IconBarbell } from "@tabler/icons-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { WorkoutSession as WorkoutSessionType } from "@/types";
 import { getLocalizedText, type Locale } from "@/types/common";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
+import MuscleSchema from "@/components/widgets/MuscleSchema";
+import { muscleLevelColor } from "@/components/widgets/MuscleSchema/levelColor";
+import { muscleLevel, muscleLevels, setsByMuscle, topMuscles } from "@/lib/domain/trainedMuscles";
 
 export default function WorkoutSessionCard(workout: WorkoutSessionType) {
   const { params } = useUserPreferences();
 
   const tMonth = useTranslations("components.month");
   const tMeasurement = useTranslations("components.measurement");
+  const tGroups = useTranslations("components.muscleGroups");
+  const tMuscles = useTranslations("history.muscles");
   const locale = useLocale() as Locale;
   const [isOpen, setIsOpen] = useState(false);
 
@@ -21,6 +26,8 @@ export default function WorkoutSessionCard(workout: WorkoutSessionType) {
       : undefined;
   const date = seconds ? new Date(seconds * 1000) : new Date(startedAt as string | number | Date);
   const volume = workout.volume ?? 0;
+  const muscleSets = useMemo(() => setsByMuscle([workout]), [workout]);
+  const trained = topMuscles(muscleSets, 6);
 
   return (
     <div
@@ -64,6 +71,37 @@ export default function WorkoutSessionCard(workout: WorkoutSessionType) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}>
+            {trained.length > 0 && (
+              <div className="flex items-center gap-3 border-b border-dashed border-muted-foreground/20 py-3">
+                <div className="w-28 shrink-0">
+                  <MuscleSchema
+                    clickable={false}
+                    size="sm"
+                    levels={muscleLevels(muscleSets, "workout")}
+                    className="max-h-[150px]"
+                  />
+                </div>
+                <ul
+                  aria-label={tMuscles("title")}
+                  className="flex flex-wrap gap-1.5">
+                  {trained.map(({ group, sets: n }) => {
+                    const level = muscleLevel(n, "workout");
+                    return (
+                      <li
+                        key={group}
+                        className="flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 text-xs text-foreground">
+                        <span
+                          aria-hidden
+                          className="size-2 rounded-xs"
+                          style={{ background: level ? muscleLevelColor(level) : undefined }}
+                        />
+                        {tGroups(group)} · {n}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
             {workout.exercises.map((exercise, exerciseIndex) => (
               <div
                 key={`${exercise.id}-${exerciseIndex}`}

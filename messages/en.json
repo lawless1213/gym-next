@@ -308,6 +308,29 @@
     "list": {
       "recentTitle": "Recent workouts",
       "exercises": "exercises"
+    },
+    "muscles": {
+      "title": "Trained muscles",
+      "ranges": {
+        "week": "7 days",
+        "month": "30 days"
+      },
+      "empty": "No workouts in this period.",
+      "legend": "Sets per muscle",
+      "legendHeavy": "{from}+ sets",
+      "sets": "{count, plural, one {# set} other {# sets}}",
+      "untrained": {
+        "week": "Not trained in 7 days: {regions}.",
+        "month": "Not trained in 30 days: {regions}."
+      },
+      "regions": {
+        "chest": "chest",
+        "back": "back",
+        "shoulders": "shoulders",
+        "arms": "arms",
+        "core": "core",
+        "legs": "legs"
+      }
     }
   },
   "stats": {

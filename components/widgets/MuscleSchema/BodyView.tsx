@@ -3,6 +3,8 @@
 import { cn } from "@/lib/utils";
 import type { MuscleGroup } from "@/types";
 import type { BodyViewData } from "./data/types";
+import type { MuscleLevel } from "@/lib/domain/trainedMuscles";
+import { muscleLevelColor } from "./levelColor";
 
 const CONTOUR = {
   fill: "none",
@@ -15,10 +17,12 @@ export interface BodyViewProps {
   view: BodyViewData;
   selectedMuscles?: MuscleGroup[];
   onToggleMuscle?: (muscle: MuscleGroup) => void;
+  /** Heat map mode: colour each muscle by level instead of selected / not selected. */
+  levels?: Partial<Record<MuscleGroup, MuscleLevel>>;
 }
 
 /** Renders one body view from data (see ./data). Muscles are clickable and highlighted when selected. */
-export function BodyView({ view, selectedMuscles, onToggleMuscle }: BodyViewProps) {
+export function BodyView({ view, selectedMuscles, onToggleMuscle, levels }: BodyViewProps) {
   const contour = { ...CONTOUR, strokeWidth: view.strokeWidth };
 
   return (
@@ -27,15 +31,21 @@ export function BodyView({ view, selectedMuscles, onToggleMuscle }: BodyViewProp
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className="w-auto">
-      {view.layers.map((layer, index) =>
-        layer.type === "muscle" ? (
+      {view.layers.map((layer, index) => {
+        const level = layer.type === "muscle" ? (levels?.[layer.id] ?? 0) : 0;
+        return layer.type === "muscle" ? (
           <g
             key={layer.id}
             id={layer.id}
             onClick={() => onToggleMuscle?.(layer.id)}
+            style={levels && level ? { color: muscleLevelColor(level) } : undefined}
             className={cn(
-              "cursor-pointer active:text-muscle lg:hover:text-muscle",
-              selectedMuscles?.includes(layer.id) ? "text-muscle" : "text-background",
+              levels
+                ? "text-background"
+                : [
+                    "cursor-pointer active:text-muscle lg:hover:text-muscle",
+                    selectedMuscles?.includes(layer.id) ? "text-muscle" : "text-background",
+                  ],
             )}>
             {layer.paths.map((d) => (
               <path
@@ -72,8 +82,8 @@ export function BodyView({ view, selectedMuscles, onToggleMuscle }: BodyViewProp
               />
             ))}
           </g>
-        ),
-      )}
+        );
+      })}
     </svg>
   );
 }

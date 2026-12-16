@@ -10,6 +10,7 @@ describe("getHistoryRange", () => {
     expect(getHistoryRange("week", now)).toEqual({ from: day(2026, 9, 8), to: now });
   });
 
+  expect(getHistoryRange("30-days", now).from).toEqual(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 30));
   it("prev-week = the 7 days before that", () => {
     expect(getHistoryRange("prev-week", now)).toEqual({ from: day(2026, 9, 1), to: day(2026, 9, 8) });
   });

@@ -127,7 +127,7 @@ No users yet, so this is the cheapest time to do it — start right after Stage 
 - [ ] 4.5 1RM estimate (Epley), history export to CSV.
 - [ ] 4.6 Analytics (Firebase Analytics / PostHog): subscription funnel.
 - [ ] 4.7 Extend e2e coverage (AI flows, subscription, offline) — base smoke suite lives in 2.7.
-- [ ] 4.8 Trained-muscles view: highlight the muscles worked on `MuscleSchema` — per workout (finish summary, `WorkoutSessionCard` in history) and per period (week/month in stats, next to `WeekStats`).
+- [x] 4.8 Trained muscles (done 2026-12-16): heat map on `MuscleSchema` by completed sets (an exercise with several groups counts for each). History page: a "Trained muscles" card for the last 7 / 30 days (30 days loaded only when opened) with the top groups and the body regions left out; an expanded workout card in history shows its own small schema and groups. Logic in `lib/domain/trainedMuscles.ts`. There is no finish-summary screen yet, so nothing was added there.
   - Data: workout exercises already snapshot `muscleGroup` (optional in `types/workout.ts`) — make it required when saving; derive per-muscle sets/volume in `lib/domain/*` (pure + Vitest), reusing volume/periods logic.
   - UI: `MuscleSchema` today only takes `selectedMuscles` (on/off) — add an intensity mode (heatmap by sets or volume) plus a legend; read-only (`clickable={false}`). Easier after 3.8 (paths as data).
   - Nice to have: "not trained for N days" hint for neglected muscles; secondary muscles per exercise (schema change, catalog + AI prompts) — later.

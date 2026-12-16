@@ -8,6 +8,7 @@ import { WOMAN_BACK } from "./data/womanBack";
 import { WOMAN_FRONT } from "./data/womanFront";
 import { cn } from "@/lib/utils";
 import { useUserPreferences } from "@/providers/UserPreferencesProvider";
+import type { MuscleLevel } from "@/lib/domain/trainedMuscles";
 
 type SideType = "front" | "back" | undefined;
 
@@ -17,6 +18,9 @@ interface MuscleSchemaProps {
   side?: SideType;
   selectedMuscles?: MuscleGroup[];
   onToggleMuscle?: (muscle: MuscleGroup) => void;
+  /** Heat map: colour by level (trained muscles), see BodyView. */
+  levels?: Partial<Record<MuscleGroup, MuscleLevel>>;
+  className?: string;
 }
 
 export default function MuscleSchema({
@@ -25,6 +29,8 @@ export default function MuscleSchema({
   side,
   selectedMuscles,
   onToggleMuscle,
+  levels,
+  className,
 }: MuscleSchemaProps) {
   const { params } = useUserPreferences();
   const isMale = params.gender === "male";
@@ -37,12 +43,14 @@ export default function MuscleSchema({
         size === "sm" && "max-h-[200px]",
         size === "md" && "max-h-[400px]",
         size === "xl" && "max-h-[600px]",
+        className,
       )}>
       {side !== "back" && (
         <BodyView
           view={isMale ? MAN_FRONT : WOMAN_FRONT}
           selectedMuscles={selectedMuscles}
           onToggleMuscle={onToggleMuscle}
+          levels={levels}
         />
       )}
       {side !== "front" && (
@@ -50,6 +58,7 @@ export default function MuscleSchema({
           view={isMale ? MAN_BACK : WOMAN_BACK}
           selectedMuscles={selectedMuscles}
           onToggleMuscle={onToggleMuscle}
+          levels={levels}
         />
       )}
     </div>
