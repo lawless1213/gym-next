@@ -6,8 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import type { AdminUserRow } from "@/lib/admin/users";
-import { PREMIUM_DAILY_AI_LIMIT } from "@/lib/config/aiLimits";
-import { FREE_AI_TRIES } from "@/lib/schemas/subscription.schema";
+import { useAdminAiLimits } from "@/hooks/admin/useAdminAi";
 import { UserCard } from "./UserCard";
 
 type UserRowProps = {
@@ -21,6 +20,7 @@ type UserRowProps = {
 /** One accordion item: a summary button and, when open, the user card (only one is open at a time). */
 export function UserRow({ row, isMe, open, onToggle, onDeleted }: UserRowProps) {
   const t = useTranslations("admin.users");
+  const { limits } = useAdminAiLimits();
   const format = useFormatter();
   const panelId = `admin-user-${row.uid}`;
   const itemRef = useRef<HTMLLIElement>(null);
@@ -98,8 +98,8 @@ export function UserRow({ row, isMe, open, onToggle, onDeleted }: UserRowProps) 
           </span>
           <span className="w-32 text-sm text-muted-foreground">
             {sub.isActive
-              ? t("aiPremium", { count: row.aiToday, limit: PREMIUM_DAILY_AI_LIMIT })
-              : t("aiFree", { count: sub.freeAiTries, total: FREE_AI_TRIES })}
+              ? t("aiPremium", { count: row.aiToday, limit: limits.premiumDaily })
+              : t("aiFree", { count: sub.freeAiTries, total: limits.freeTries })}
           </span>
           <span className="w-44 text-sm text-muted-foreground">
             {row.lastActiveAt

@@ -1154,7 +1154,8 @@
           },
           "ai": {
             "resetDaily": "Reset daily AI limit",
-            "restoreFreeTries": "Restored free tries"
+            "restoreFreeTries": "Restored free tries",
+            "limits": "Changed AI limits"
           },
           "access": {
             "grantAdmin": "Granted admin rights",
@@ -1177,7 +1178,9 @@
           "status": "status: {status}",
           "equipment": "equipment: {equipment}",
           "equipmentNone": "not set",
-          "bulk": "in bulk"
+          "bulk": "in bulk",
+          "premiumDaily": "Premium per day: {from} → {to}",
+          "freeTries": "free tries: {from} → {to}"
         }
       }
     },
@@ -1272,6 +1275,21 @@
         "premiumUsage": "{used} / {limit} today",
         "freeUsage": "{left} of {total} tries left",
         "requests": "{count, plural, one {# request} other {# requests}}"
+      },
+      "limits": {
+        "title": "Limits",
+        "save": "Save limits",
+        "done": "Limits saved",
+        "range": "From {min} to {max}.",
+        "premiumDaily": {
+          "label": "Premium requests per day",
+          "hint": "Premium requests: applies to everyone at once; default {value}."
+        },
+        "freeTries": {
+          "label": "Free tries for new accounts",
+          "hint": "Free tries: new accounts only (and the \"restore tries\" button); default {value}."
+        },
+        "cache": "The server refreshes limits once an hour, so a change may take effect a little later."
       }
     }
   }

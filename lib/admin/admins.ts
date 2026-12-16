@@ -8,6 +8,7 @@ export const ADMIN_ACTIONS = [
   "subscription.cancel",
   "ai.resetDaily",
   "ai.restoreFreeTries",
+  "ai.limits",
   "access.grantAdmin",
   "access.revokeAdmin",
   "access.disable",

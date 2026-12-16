@@ -42,6 +42,14 @@ export function useLogText() {
       );
     }
     if (d.bulk === true) parts.push(t("details.bulk"));
+    // ai.limits: only the limits that changed, "from → to".
+    for (const key of ["premiumDaily", "freeTries"] as const) {
+      const from = d[`${key}From`];
+      const to = d[`${key}To`];
+      if (typeof from === "number" && typeof to === "number" && from !== to) {
+        parts.push(t(`details.${key}`, { from, to }));
+      }
+    }
     return parts.join(", ");
   };
 

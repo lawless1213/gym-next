@@ -7,9 +7,7 @@ import type { AiErrorCode, AiFailure } from "@/lib/errors/ai";
 import { after } from "next/server";
 import { aiStatsDay, aiStatsIncrements, mapLeaves, type AiRequestType, type AiStatsEvent } from "@/lib/domain/aiStats";
 
-import { PREMIUM_DAILY_AI_LIMIT } from "@/lib/config/aiLimits";
-
-export { PREMIUM_DAILY_AI_LIMIT };
+import { getAiLimits } from "@/lib/server/ai/limits";
 
 /** `users/{uid}.aiUsage` — server-only (see firestore.rules). */
 type AiUsage = { day: string; count: number };
@@ -43,6 +41,8 @@ async function reserveAiTry(idToken: string): Promise<ReserveResult> {
   }
 
   const userRef = adminDb.collection("users").doc(userId);
+  // Read before the transaction: cached, so usually no Firestore read at all.
+  const { premiumDaily } = await getAiLimits();
 
   try {
     return await adminDb.runTransaction(async (tx): Promise<ReserveResult> => {
@@ -53,7 +53,7 @@ async function reserveAiTry(idToken: string): Promise<ReserveResult> {
         const day = utcDay();
         const usage = snap.data()?.aiUsage as AiUsage | undefined;
         const count = usage?.day === day ? usage.count : 0;
-        if (count >= PREMIUM_DAILY_AI_LIMIT) throw new GuardError("AI_DAILY_LIMIT", subscribed.freeAiTries);
+        if (count >= premiumDaily) throw new GuardError("AI_DAILY_LIMIT", subscribed.freeAiTries);
 
         tx.update(userRef, { aiUsage: { day, count: count + 1 } });
         return { ok: true, reservation: { userId, kind: "premium", day }, freeAiTries: subscribed.freeAiTries };

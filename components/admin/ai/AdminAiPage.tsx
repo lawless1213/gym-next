@@ -12,6 +12,7 @@ import { useAdminErrorMessage } from "@/hooks/admin/useAdminUsers";
 import { useAdminAiStats } from "@/hooks/admin/useAdminAi";
 import { AI_RANGES, summarize, totalsByType, type AiRange, type AiTopUser } from "@/lib/admin/ai";
 import { AiRequestsChart } from "./AiRequestsChart";
+import { AiLimitsForm } from "./AiLimitsForm";
 
 const TYPE_DAYS = 7;
 
@@ -94,33 +95,36 @@ export function AdminAiPage() {
             ))}
           </section>
 
-          <section
-            aria-labelledby="ai-chart-title"
-            className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-border">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2
-                id="ai-chart-title"
-                className="text-base font-bold text-foreground">
-                {t("chart.title", { days: range })}
-              </h2>
-            </div>
-            <Tabs
-              items={AI_RANGES.map((r) => ({ id: String(r), label: t("chart.range", { days: r }) }))}
-              activeTab={String(range)}
-              onChange={(id) => setRange(Number(id) as AiRange)}
-              tabsClasses="self-start">
-              {stats.isLoading ? (
-                <SkeletonBone
-                  height={240}
-                  br={8}
-                />
-              ) : hasAny ? (
-                <AiRequestsChart days={shown} />
-              ) : (
-                <p className="py-10 text-center text-sm text-muted-foreground">{t("chart.empty")}</p>
-              )}
-            </Tabs>
-          </section>
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+            <section
+              aria-labelledby="ai-chart-title"
+              className="flex min-w-0 flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-border">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2
+                  id="ai-chart-title"
+                  className="text-base font-bold text-foreground">
+                  {t("chart.title", { days: range })}
+                </h2>
+              </div>
+              <Tabs
+                items={AI_RANGES.map((r) => ({ id: String(r), label: t("chart.range", { days: r }) }))}
+                activeTab={String(range)}
+                onChange={(id) => setRange(Number(id) as AiRange)}
+                tabsClasses="self-start">
+                {stats.isLoading ? (
+                  <SkeletonBone
+                    height={240}
+                    br={8}
+                  />
+                ) : hasAny ? (
+                  <AiRequestsChart days={shown} />
+                ) : (
+                  <p className="py-10 text-center text-sm text-muted-foreground">{t("chart.empty")}</p>
+                )}
+              </Tabs>
+            </section>
+            <AiLimitsForm />
+          </div>
 
           <div className="grid items-start gap-6 lg:grid-cols-2">
             <section

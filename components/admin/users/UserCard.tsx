@@ -17,8 +17,7 @@ import {
   setAdmin,
   setDisabled,
 } from "@/lib/server/actions/admin/users";
-import { PREMIUM_DAILY_AI_LIMIT } from "@/lib/config/aiLimits";
-import { FREE_AI_TRIES } from "@/lib/schemas/subscription.schema";
+import { useAdminAiLimits } from "@/hooks/admin/useAdminAi";
 import { ConfirmButton } from "../ConfirmButton";
 import { PREMIUM_PERIODS, PREMIUM_REASONS } from "@/lib/admin/subscriptions";
 
@@ -103,6 +102,7 @@ function UserCardSkeleton() {
 /** Expanded part of a user row: details and every admin action for this user (roadmap 5.1). */
 export function UserCard({ uid, onDeleted }: { uid: string; onDeleted: () => void }) {
   const t = useTranslations("admin.users");
+  const { limits } = useAdminAiLimits();
   const format = useFormatter();
   const errorMessage = useAdminErrorMessage();
   const { user: me } = useAuth();
@@ -199,8 +199,8 @@ export function UserCard({ uid, onDeleted }: { uid: string; onDeleted: () => voi
       <Section title={t("card.ai")}>
         <p className="text-sm text-muted-foreground">
           {sub.isActive
-            ? t("card.aiToday", { count: user.aiToday, limit: PREMIUM_DAILY_AI_LIMIT })
-            : t("card.aiTries", { count: sub.freeAiTries, total: FREE_AI_TRIES })}
+            ? t("card.aiToday", { count: user.aiToday, limit: limits.premiumDaily })
+            : t("card.aiTries", { count: sub.freeAiTries, total: limits.freeTries })}
         </p>
         <Button
           type="button"
@@ -212,7 +212,7 @@ export function UserCard({ uid, onDeleted }: { uid: string; onDeleted: () => voi
         <Button
           type="button"
           variant="outline"
-          disabled={busy || sub.freeAiTries >= FREE_AI_TRIES}
+          disabled={busy || sub.freeAiTries >= limits.freeTries}
           onClick={() => restoreTries.mutate(user.uid)}>
           {t("card.restoreTries")}
         </Button>

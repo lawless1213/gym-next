@@ -36,6 +36,7 @@ export const queryKeys = {
     admins: () => ["admin", "admins"] as const,
     subscriptions: () => ["admin", "subscriptions"] as const,
     ai: () => ["admin", "ai"] as const,
+    aiLimits: () => ["admin", "ai", "limits"] as const,
     log: () => ["admin", "log"] as const,
     logList: (filters: { type: string | null; adminUid: string | null; user: string }) =>
       ["admin", "log", "list", filters] as const,

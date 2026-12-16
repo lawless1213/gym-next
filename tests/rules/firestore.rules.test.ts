@@ -197,4 +197,10 @@ describe("default deny", () => {
     await assertFails(getDoc(doc(admin, "aiStats/2026-12-15")));
     await assertFails(setDoc(doc(alice(), "aiStats/2026-12-15"), { ok: 1 }));
   });
+
+  it("config/ai (AI limits) is closed to every client, admins included (Admin SDK only)", async () => {
+    const admin = env.authenticatedContext("alice", { admin: true }).firestore();
+    await assertFails(getDoc(doc(admin, "config/ai")));
+    await assertFails(setDoc(doc(admin, "config/ai"), { premiumDaily: 1000 }));
+  });
 });

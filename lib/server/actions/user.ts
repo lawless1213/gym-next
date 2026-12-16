@@ -3,6 +3,7 @@
 import { FieldValue } from "firebase-admin/firestore";
 import { adminAuth, adminDb } from "@/lib/firebase/firebase-admin";
 import { DEFAULT_SUBSCRIPTION } from "@/lib/subscription";
+import { getAiLimits } from "@/lib/server/ai/limits";
 import { accountIndexFrom } from "@/lib/userAccount";
 import { deleteUserDataByUid } from "@/lib/server/data/userData";
 
@@ -30,6 +31,9 @@ export async function initUserDoc(idToken: string): Promise<InitUserDocResult> {
 
   const userRef = adminDb.collection("users").doc(uid);
 
+  // New accounts start with the free tries set on /admin/ai (config/ai), not just the default in code.
+  const { freeTries } = await getAiLimits();
+  const initialSubscription = { ...DEFAULT_SUBSCRIPTION, freeAiTries: freeTries };
   const created = await adminDb.runTransaction(async (tx) => {
     const snap = await tx.get(userRef);
 
@@ -38,7 +42,7 @@ export async function initUserDoc(idToken: string): Promise<InitUserDocResult> {
         displayName: name ?? "",
         avatarUrl: picture ?? "",
         createdAt: FieldValue.serverTimestamp(),
-        subscribed: DEFAULT_SUBSCRIPTION,
+        subscribed: initialSubscription,
         account,
       });
       return true;
@@ -53,7 +57,7 @@ export async function initUserDoc(idToken: string): Promise<InitUserDocResult> {
     };
     if (snap.get("account.disabled") == null) updates["account.disabled"] = false;
     // Doc exists (e.g. created by an older client) but has no subscription — initialise it.
-    if (snap.get("subscribed") == null) updates.subscribed = DEFAULT_SUBSCRIPTION;
+    if (snap.get("subscribed") == null) updates.subscribed = initialSubscription;
     // Older docs without createdAt would drop out of the admin list (it is ordered by createdAt).
     if (snap.get("createdAt") == null) updates.createdAt = FieldValue.serverTimestamp();
     tx.update(userRef, updates);
