@@ -29,6 +29,7 @@ export const queryKeys = {
 
   /** Admin panel (in-memory cache only, see AdminProviders). */
   admin: {
+    overview: () => ["admin", "overview"] as const,
     users: () => ["admin", "users"] as const,
     userList: (filter: string, query: string) => ["admin", "users", "list", { filter, query }] as const,
     user: (uid: string) => ["admin", "users", "detail", uid] as const,
