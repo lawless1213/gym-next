@@ -44,6 +44,20 @@ export function AdminSidebar() {
         </div>
       </div>
 
+      {/* Phones: who is signed in and the way back to the app (the desktop column has them at the bottom). */}
+      <div className="flex items-center justify-between gap-3 lg:hidden">
+        {user?.email && <span className="min-w-0 truncate text-sm font-semibold text-foreground">{user.email}</span>}
+        <Link
+          href="/home"
+          className="ml-auto flex min-h-9 shrink-0 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+          <IconArrowLeft
+            aria-hidden
+            className="size-4"
+          />
+          {t("backToAppShort")}
+        </Link>
+      </div>
+
       <nav
         ref={navRef}
         aria-label={t("navLabel")}

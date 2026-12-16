@@ -9,7 +9,9 @@ describe("toAiDay", () => {
       byType: { routine: { ok: 3, failed: 1, durationMs: 24000 }, chat: { ok: 2, durationMs: 4000, limited: 2 } },
       limitHits: { NO_FREE_TRIES: 1, AI_DAILY_LIMIT: 1 },
       errors: { AI_INVALID_RESPONSE: 1 },
+      byPlan: { premium: 6 },
     });
+    expect(day.byPlan).toEqual({ free: 0, premium: 6 });
     expect(day).toMatchObject({ ok: 5, failed: 1, limited: 2, errors: { AI_INVALID_RESPONSE: 1 } });
     expect(day.byType.routine).toEqual({ ok: 3, failed: 1, limited: 0, durationMs: 24000 });
     expect(day.byType.schedule).toEqual({ ok: 0, failed: 0, limited: 0, durationMs: 0 });

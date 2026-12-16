@@ -18,6 +18,8 @@ export type AiDay = {
   /** Requests refused by a limit (no free tries / Premium daily limit). */
   limited: number;
   byType: Record<AiRequestType, AiTypeTotals>;
+  /** Requests that ran (ok + failed), by the user's plan at the time. */
+  byPlan: { free: number; premium: number };
   errors: Record<string, number>;
 };
 
@@ -36,12 +38,14 @@ export function toAiDay(day: string, data: Record<string, unknown> | undefined):
     }),
   ) as Record<AiRequestType, AiTypeTotals>;
   const limitHits = obj(data?.limitHits);
+  const byPlan = obj(data?.byPlan);
   return {
     day,
     ok: num(data?.ok),
     failed: num(data?.failed),
     limited: Object.values(limitHits).reduce<number>((sum, v) => sum + num(v), 0),
     byType,
+    byPlan: { free: num(byPlan.free), premium: num(byPlan.premium) },
     errors: Object.fromEntries(Object.entries(obj(data?.errors)).map(([code, v]) => [code, num(v)])),
   };
 }

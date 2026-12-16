@@ -789,14 +789,13 @@
       "title": "Admin"
     },
     "title": "Admin panel",
-    "soon": "Coming soon",
     "signInRequired": "Sign in with an admin account to continue.",
     "signIn": "Sign in",
     "forbidden": "This account doesn't have access to the admin panel.",
     "backToApp": "Back to the app",
+    "backToAppShort": "To the app",
     "navLabel": "Admin sections",
     "role": "Administrator",
-    "planned": "What will be here",
     "nav": {
       "overview": "Overview",
       "users": "Users",
@@ -804,62 +803,6 @@
       "catalog": "Exercise catalog",
       "ai": "AI and limits",
       "admins": "Admins"
-    },
-    "pages": {
-      "overview": {
-        "description": "How the app is doing over the last 7 days, and what needs attention.",
-        "planned": {
-          "1": "Users, active in 7 days, Premium, workouts and AI requests",
-          "2": "Signups and workouts per day for 14 days",
-          "3": "AI usage today",
-          "4": "Needs attention: Gemini errors, expiring subscriptions, exercises missing a translation"
-        }
-      },
-      "users": {
-        "description": "Find users and manage their accounts.",
-        "planned": {
-          "1": "Search by email or uid, filters for Premium, Free and admins",
-          "2": "User card: sign-in details, workouts, routines, last activity",
-          "3": "Grant, extend and cancel Premium manually",
-          "4": "Reset AI limits and restore free tries",
-          "5": "Admin rights, sign-in blocking, deleting the account and data"
-        }
-      },
-      "subscriptions": {
-        "description": "Premium subscriptions: active, expiring and granted manually.",
-        "planned": {
-          "1": "Counters for active and expiring within 7 days",
-          "2": "Subscriptions table with source, dates and state",
-          "3": "Grant Premium form with a period and a reason",
-          "4": "Once payments are connected: payment log, failed payments, refunds"
-        }
-      },
-      "catalog": {
-        "description": "Shared exercises that every user sees.",
-        "planned": {
-          "1": "List with search and a muscle filter",
-          "2": "Editor: name uk/en, muscle groups, equipment, difficulty, technique",
-          "3": "Exercise image",
-          "4": "Draft or published: drafts are hidden in the app"
-        }
-      },
-      "ai": {
-        "description": "Gemini requests: how many, for what and with which errors.",
-        "planned": {
-          "1": "Requests per day for 14 days, successes apart from errors",
-          "2": "Stats by type: routine, schedule, exercise, chat",
-          "3": "Most active users and those at the limit",
-          "4": "Change limits without a deploy"
-        }
-      },
-      "admins": {
-        "description": "Who can access the admin panel and what they changed.",
-        "planned": {
-          "1": "List of admins: who granted access and when",
-          "2": "Grant and revoke admin rights",
-          "3": "Admin action log with a filter by type"
-        }
-      }
     },
     "errors": {
       "INVALID_SESSION": "Your session has expired. Sign in again.",
@@ -1290,6 +1233,68 @@
           "hint": "Free tries: new accounts only (and the \"restore tries\" button); default {value}."
         },
         "cache": "The server refreshes limits once an hour, so a change may take effect a little later."
+      }
+    },
+    "overview": {
+      "description": "How the app did over the last 7 days and what needs attention.",
+      "findUser": "Find a user",
+      "retry": "Try again",
+      "unavailable": "Couldn’t load. Use the retry button above.",
+      "kpi": {
+        "label": "Key numbers",
+        "users": "Users",
+        "newThisWeek": "{count, plural, =0 {No new this week} other {+# this week}}",
+        "active": "Active in 7 days",
+        "signedIn": "opened the app, {percent}",
+        "signedInHint": "Opened the app in the last 7 days. Share of all users.",
+        "trained": "worked out, {percent}",
+        "trainedHint": "Saved at least one workout in the last 7 days. Share of those who opened the app.",
+        "premium": "Premium",
+        "expiring": "{count, plural, =0 {None end this week} one {# ends this week} other {# end this week}}",
+        "workouts": "Workouts in 7 days",
+        "workoutsChange": "{change} vs last week",
+        "workoutsNoPrev": "No workouts last week",
+        "aiToday": "AI requests today",
+        "aiErrors": "{count, plural, =0 {No errors} one {# error} other {# errors}}"
+      },
+      "charts": {
+        "title": "Last {days} days",
+        "signups": "Sign-ups",
+        "workouts": "Workouts",
+        "note": "Each chart has its own scale. Hover a bar for the day and number.",
+        "day": "Day",
+        "value": "Count"
+      },
+      "ai": {
+        "title": "AI today",
+        "more": "Details",
+        "free": "Free requests",
+        "premium": "Premium requests",
+        "limited": "Hit a limit",
+        "limitedValue": "{count, plural, one {# time} other {# times}}",
+        "failed": "Errors",
+        "limits": "Current limits: {freeTries} free tries, {premiumDaily} requests a day for Premium. Change them on the AI page."
+      },
+      "recent": {
+        "title": "New users",
+        "all": "All users",
+        "user": "User",
+        "registered": "Signed up",
+        "plan": "Plan",
+        "workouts": "Workouts",
+        "free": "Free",
+        "premium": "Premium",
+        "empty": "No users yet."
+      },
+      "attention": {
+        "title": "Needs attention",
+        "allGood": "All good.",
+        "partial": "Some data didn't load, so this list may be incomplete.",
+        "aiFailed": "{count, plural, one {# AI error today} other {# AI errors today}}",
+        "aiFailedText": "Tries were refunded to users. Details are in Sentry.",
+        "expiring": "{count, plural, one {# subscription ends within 3 days} other {# subscriptions end within 3 days}}",
+        "catalog": "{count, plural, one {# exercise needs fixes} other {# exercises need fixes}}",
+        "catalogText": "Missing English name, photo or muscles. Use the “Need fixes” filter in the catalog."
       }
     }
   }
