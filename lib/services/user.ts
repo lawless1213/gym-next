@@ -3,6 +3,7 @@ import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/config/firebaseConfig";
 import type { UserSubscription } from "@/types/subscribe";
 import { toUserSubscription } from "@/lib/subscription";
+import { parseRestSettings, type RestSettings } from "@/lib/domain/restTimer";
 
 export type UserParams = {
   theme: "light" | "dark" | "system";
@@ -14,6 +15,8 @@ export type UserParams = {
   avatarUrl: string | null;
   createdAt?: number | null;
   subscribed: UserSubscription;
+  /** Rest timer between sets (lib/domain/restTimer.ts). */
+  restTimer: RestSettings;
 };
 
 export async function getUserParams(userId: string): Promise<Partial<UserParams>> {
@@ -31,5 +34,6 @@ export async function getUserParams(userId: string): Promise<Partial<UserParams>
     ...rest,
     createdAt: rest.createdAt?.toMillis?.() ?? null,
     subscribed: toUserSubscription(rest.subscribed),
+    restTimer: parseRestSettings(rest.restTimer),
   } as Partial<UserParams>;
 }

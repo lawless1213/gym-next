@@ -7,6 +7,7 @@ import { setUserParams, type EditableUserParamKey } from "@/lib/mutations/user";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserParams } from "@/hooks/useServices/useUserParams";
 import { DEFAULT_SUBSCRIPTION } from "@/lib/subscription";
+import { DEFAULT_REST_SETTINGS } from "@/lib/domain/restTimer";
 import { queryKeys } from "@/lib/queryKeys";
 
 export const defaultUserParams: UserParams = {
@@ -21,6 +22,7 @@ export const defaultUserParams: UserParams = {
     ...DEFAULT_SUBSCRIPTION,
     isActive: false,
   },
+  restTimer: DEFAULT_REST_SETTINGS,
 };
 
 type UserPreferencesContextValue = {

@@ -122,7 +122,7 @@ No users yet, so this is the cheapest time to do it — start right after Stage 
 - [ ] 4.0 Before charging money: move Vercel from Hobby (non-commercial) to a paid plan; give Preview deployments a separate Firebase project (today previews use production Firestore/Auth).
 - [ ] 4.1 Payments: Stripe/LemonSqueezy + webhook → server-side `subscribed` update (depends on 0.3–0.4).
 - [ ] 4.2 Reliable offline workout logging with a sync queue — only for the client-side writes defined in 3.2 (see "Who writes what" in `docs/PROJECT_STATUS.md`). Builds on 1.8 (Firestore persistent cache + draft resume); 4.2 covers the rest: other offline writes (notes, progress, routines), conflict handling, sync status in the UI.
-- [ ] 4.3 Rest timer (vibration, sound).
+- [x] 4.3 Rest timer (done 2026-12-16): starts when a set is checked off (can be turned off), panel above "Finish" with a ring, ±15 s and skip; at the end a beep, vibration and a "Time for your set" panel with the overtime. Default length, an own length per exercise, auto-start, sound and vibration in a sheet (footer button or the panel), saved to `users/{uid}.restTimer`. Counts from the end time, so a locked phone doesn't make it drift; a signal while the screen is locked needs push (4.4). Logic in `lib/domain/restTimer.ts`.
 - [ ] 4.4 Scheduled push reminders (FCM).
 - [ ] 4.5 1RM estimate (Epley), history export to CSV.
 - [ ] 4.6 Analytics (Firebase Analytics / PostHog): subscription funnel.

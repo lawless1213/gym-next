@@ -23,6 +23,8 @@ interface QuickExerciseCardProps {
   workoutExercise: QuickWorkoutExercise;
   record?: PersonalRecord;
   onUpdateSet: (id: number, updates: Partial<WorkoutSet>) => void;
+  /** A set was checked off (starts the rest timer). */
+  onSetComplete?: (index: number) => void;
   onAddSet: () => void;
   onRemoveSet: () => void;
   onRemoveExercise: () => void;
@@ -32,6 +34,7 @@ export function QuickExerciseCard({
   workoutExercise,
   record,
   onUpdateSet,
+  onSetComplete,
   onAddSet,
   onRemoveSet,
   onRemoveExercise,
@@ -142,7 +145,10 @@ export function QuickExerciseCard({
               set={set}
               setNumber={index + 1}
               onUpdate={(updates) => onUpdateSet(index, updates)}
-              onComplete={() => onUpdateSet(index, { completed: true })}
+              onComplete={() => {
+                onUpdateSet(index, { completed: true });
+                onSetComplete?.(index);
+              }}
             />
           ))}
 

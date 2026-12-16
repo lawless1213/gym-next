@@ -11,6 +11,8 @@ import { Select } from "@/components/shared/form/Select";
 import { Timestamp } from "firebase/firestore";
 import { WorkoutHeader } from "../_components/WorkoutHeader";
 import { WorkoutFooter } from "../_components/WorkoutFooter";
+import { WorkoutRest } from "../_components/WorkoutRest";
+import { useRestTimer } from "@/hooks/workout/useRestTimer";
 import { useWorkoutSessionPersistence } from "@/hooks/workout/useWorkoutSessionPersistence";
 import { useFinishWorkout, useRestoredDraftNotice } from "@/hooks/workout/useWorkoutSync";
 import { cn } from "@/lib/utils";
@@ -54,6 +56,7 @@ export function QuickWorkoutModal() {
   } = useWorkoutSession(initialWorkout, { userId: user?.uid, slot: "quick" });
 
   useWorkoutSessionPersistence({ persist: persistWorkoutDraft, isPaused });
+  const rest = useRestTimer();
   useRestoredDraftNotice(restoredFromDraft, discardDraft);
 
   const { data: exercises = [], isLoading: loading } = useAllExercises(user?.uid);
@@ -146,6 +149,9 @@ export function QuickWorkoutModal() {
             key={workoutExercise.id}
             workoutExercise={workoutExercise}
             onUpdateSet={(index, updates) => handleUpdateSet(workoutExercise.id, index, updates)}
+            onSetComplete={(index) =>
+              rest.onSetComplete(workout.exercises, { exerciseId: workoutExercise.id, setIndex: index })
+            }
             onAddSet={() => handleAddSet(workoutExercise.id)}
             onRemoveSet={() => handleRemoveSet(workoutExercise.id)}
             onRemoveExercise={() => handleRemoveExercise(workoutExercise.id)}
@@ -167,8 +173,12 @@ export function QuickWorkoutModal() {
       <WorkoutFooter
         completedSets={completedSets}
         totalSets={totalSets}
-        onFinish={handleFinishWorkout}
-      />
+        onFinish={handleFinishWorkout}>
+        <WorkoutRest
+          timer={rest}
+          exercises={workout.exercises}
+        />
+      </WorkoutFooter>
     </ModalWrapper>
   );
 }
