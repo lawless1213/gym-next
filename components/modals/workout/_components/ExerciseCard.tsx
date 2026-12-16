@@ -22,11 +22,20 @@ interface ExerciseCardProps {
   workoutExercise: WorkoutExercise;
   record?: PersonalRecord;
   onUpdateSet: (id: number, updates: Partial<WorkoutSet>) => void;
+  /** A set was checked off (starts the rest timer). */
+  onSetComplete?: (index: number) => void;
   onAddSet: () => void;
   onRemoveSet: () => void;
 }
 
-export function ExerciseCard({ workoutExercise, record, onUpdateSet, onAddSet, onRemoveSet }: ExerciseCardProps) {
+export function ExerciseCard({
+  workoutExercise,
+  record,
+  onUpdateSet,
+  onSetComplete,
+  onAddSet,
+  onRemoveSet,
+}: ExerciseCardProps) {
   const t = useTranslations("workout.modal.exercise");
   const tGroups = useTranslations("components.muscleGroups");
   const locale = useLocale() as Locale;
@@ -124,7 +133,10 @@ export function ExerciseCard({ workoutExercise, record, onUpdateSet, onAddSet, o
               set={set}
               setNumber={index + 1}
               onUpdate={(updates) => onUpdateSet(index, updates)}
-              onComplete={() => onUpdateSet(index, { completed: true })}
+              onComplete={() => {
+                onUpdateSet(index, { completed: true });
+                onSetComplete?.(index);
+              }}
             />
           ))}
 
