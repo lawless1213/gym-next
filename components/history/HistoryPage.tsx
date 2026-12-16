@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useHistory } from "@/hooks/useServices/useHistory";
 import WeekStats from "@/components/history/WeekStats";
 import WorkoutList from "@/components/history/WorkoutList";
+import TrainedMuscles from "@/components/history/TrainedMuscles";
 
 export default function HistoryPage() {
   const { user, loading: isUserLoading } = useAuth();
@@ -18,6 +19,12 @@ export default function HistoryPage() {
         history={history}
         loading={loading}
       />
+      {(loading || history.length > 0) && (
+        <TrainedMuscles
+          weekHistory={history}
+          weekLoading={loading}
+        />
+      )}
       <WorkoutList
         history={history}
         loading={loading}
