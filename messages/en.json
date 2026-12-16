@@ -1228,6 +1228,51 @@
       }
     },
     "sessionError": "The server couldn't verify the session. Sign out and in again; if that doesn't help, check the server's Firebase settings.",
-    "signedInAs": "Account: {email} · uid {uid}"
+    "signedInAs": "Account: {email} · uid {uid}",
+    "ai": {
+      "description": "Requests to Gemini: how many, what for and with which errors. Collected since 15 Dec 2026; days in UTC.",
+      "retry": "Try again",
+      "seconds": "{value} s",
+      "today": {
+        "label": "Today",
+        "requests": "Requests today",
+        "errorRate": "Error rate",
+        "limited": "Hit a limit",
+        "avg": "Average response time"
+      },
+      "chart": {
+        "title": "Requests over {days} days",
+        "range": "{days} days",
+        "ok": "Successful",
+        "failed": "Failed, try refunded",
+        "limited": "Hit a limit",
+        "day": "Day",
+        "table": "Show as a table",
+        "empty": "No requests in this period yet."
+      },
+      "types": {
+        "title": "By request type, {days} days",
+        "type": "Type",
+        "requests": "Requests",
+        "failed": "Errors",
+        "limited": "Limit",
+        "avg": "Avg time",
+        "names": {
+          "routine": "Routine",
+          "schedule": "Weekly schedule",
+          "exercise": "New exercise",
+          "chat": "Chat"
+        }
+      },
+      "top": {
+        "title": "Most active today",
+        "empty": "Nobody has used AI today yet.",
+        "premium": "Premium",
+        "free": "Free",
+        "premiumUsage": "{used} / {limit} today",
+        "freeUsage": "{left} of {total} tries left",
+        "requests": "{count, plural, one {# request} other {# requests}}"
+      }
+    }
   }
 }
