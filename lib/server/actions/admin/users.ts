@@ -10,7 +10,7 @@ import { setAdminRights } from "@/lib/server/admin/access";
 import { grantPremiumTo, subscriptionForFirestore } from "@/lib/server/admin/premium";
 import { deleteUserDataByUid } from "@/lib/server/data/userData";
 import { cancelSubscription, parseSubscription } from "@/lib/subscription";
-import { FREE_AI_TRIES } from "@/lib/schemas/subscription.schema";
+import { getAiLimits } from "@/lib/server/ai/limits";
 import { normalizeEmailQuery } from "@/lib/userAccount";
 import {
   ADMIN_USER_FILTERS,
@@ -173,13 +173,14 @@ export async function resetAiDaily(idToken: string, uid: string): Promise<AdminR
   return result.ok ? { ok: true } : result;
 }
 
-/** Gives a free user back the default number of free AI tries. */
+/** Gives a free user back the free AI tries a new account gets (config/ai). */
 export async function restoreFreeTries(idToken: string, uid: string): Promise<AdminResult> {
   const result = await adminAction(idToken, uidSchema, uid, async (adminUid, id) => {
     const ref = users().doc(id);
     if (!(await ref.get()).exists) throw new AdminActionError("NOT_FOUND");
-    await ref.update({ "subscribed.freeAiTries": FREE_AI_TRIES });
-    await logAdminAction({ adminUid, action: "ai.restoreFreeTries", targetUid: id, details: { tries: FREE_AI_TRIES } });
+    const { freeTries } = await getAiLimits();
+    await ref.update({ "subscribed.freeAiTries": freeTries });
+    await logAdminAction({ adminUid, action: "ai.restoreFreeTries", targetUid: id, details: { tries: freeTries } });
   });
   return result.ok ? { ok: true } : result;
 }

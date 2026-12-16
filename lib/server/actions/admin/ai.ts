@@ -4,8 +4,9 @@ import { z } from "zod";
 import { adminAuth, adminDb } from "@/lib/firebase/firebase-admin";
 import { adminAction } from "@/lib/server/admin/action";
 import { isSubscriptionActive, parseSubscription } from "@/lib/subscription";
-import { FREE_AI_TRIES } from "@/lib/schemas/subscription.schema";
-import { PREMIUM_DAILY_AI_LIMIT } from "@/lib/config/aiLimits";
+import { aiLimitsSchema, type AiLimits } from "@/lib/config/aiLimits";
+import { getAiLimits, writeAiLimits } from "@/lib/server/ai/limits";
+import { logAdminAction } from "@/lib/server/admin/log";
 import { aiStatsDay } from "@/lib/domain/aiStats";
 import { AI_MAX_RANGE, lastDays, toAiDay, topUserIds, type AdminAiStats, type AiTopUser } from "@/lib/admin/ai";
 import type { AdminResult } from "@/lib/errors/admin";
@@ -30,6 +31,7 @@ export async function getAiStats(idToken: string): Promise<AdminResult<AdminAiSt
     ]);
     const emails = new Map(authUsers.map((u) => [u.uid, u.email ?? null]));
     const day = aiStatsDay();
+    const limits = await getAiLimits();
 
     const topUsers = top.map(({ uid, requests }, i): AiTopUser => {
       const doc = userDocs[i];
@@ -43,10 +45,36 @@ export async function getAiStats(idToken: string): Promise<AdminResult<AdminAiSt
         requests,
         premium,
         used,
-        limit: premium ? PREMIUM_DAILY_AI_LIMIT : FREE_AI_TRIES,
-        atLimit: premium ? used >= PREMIUM_DAILY_AI_LIMIT : used <= 0,
+        limit: premium ? limits.premiumDaily : limits.freeTries,
+        atLimit: premium ? used >= limits.premiumDaily : used <= 0,
       };
     });
     return { days, topUsers };
   });
+}
+
+/** Limits in effect (config/ai over the defaults in code). */
+export async function getAdminAiLimits(idToken: string): Promise<AdminResult<AiLimits>> {
+  return adminAction(idToken, z.undefined(), undefined, () => getAiLimits());
+}
+
+/**
+ * Saves new AI limits to `config/ai`. The Premium daily limit applies to everyone (within the server cache's hour);
+ * free tries apply to accounts created from now on.
+ */
+export async function saveAiLimits(idToken: string, input: AiLimits): Promise<AdminResult> {
+  const result = await adminAction(idToken, aiLimitsSchema, input, async (adminUid, limits) => {
+    const previous = await writeAiLimits(limits, adminUid);
+    await logAdminAction({
+      adminUid,
+      action: "ai.limits",
+      details: {
+        freeTriesFrom: previous.freeTries,
+        freeTriesTo: limits.freeTries,
+        premiumDailyFrom: previous.premiumDaily,
+        premiumDailyTo: limits.premiumDaily,
+      },
+    });
+  });
+  return result.ok ? { ok: true } : result;
 }
