@@ -12,6 +12,7 @@ import { WorkoutHeader } from "./_components/WorkoutHeader";
 import { WorkoutFooter } from "./_components/WorkoutFooter";
 import { WorkoutRest } from "./_components/WorkoutRest";
 import { useRestTimer } from "@/hooks/workout/useRestTimer";
+import { useE1rmRecordToast } from "@/hooks/workout/useE1rmRecordToast";
 import { useWorkoutSessionPersistence } from "@/hooks/workout/useWorkoutSessionPersistence";
 import { useFinishWorkout, useRestoredDraftNotice } from "@/hooks/workout/useWorkoutSync";
 import { useTranslations } from "next-intl";
@@ -60,6 +61,7 @@ export function WorkoutModal() {
 
   const exerciseIds = routine.exercises.map((ex) => ex.id);
   const { data: records = {} } = useRecords({ userId: user?.uid, exerciseIds });
+  const announceE1rm = useE1rmRecordToast(records);
 
   const handleFinishWorkout = async () => {
     const finishedWorkout = getFinishedWorkout();
@@ -101,9 +103,10 @@ export function WorkoutModal() {
             workoutExercise={workoutExercise}
             record={records[workoutExercise.id]}
             onUpdateSet={(index, updates) => handleUpdateSet(workoutExercise.id, index, updates)}
-            onSetComplete={(index) =>
-              rest.onSetComplete(workout.exercises, { exerciseId: workoutExercise.id, setIndex: index })
-            }
+            onSetComplete={(index) => {
+              rest.onSetComplete(workout.exercises, { exerciseId: workoutExercise.id, setIndex: index });
+              announceE1rm(workoutExercise, index);
+            }}
             onAddSet={() => handleAddSet(workoutExercise.id)}
             onRemoveSet={() => handleRemoveSet(workoutExercise.id)}
           />

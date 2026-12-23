@@ -363,8 +363,21 @@
         "new": "NEW",
         "current": "Current",
         "previous": "Previous",
-        "growth": "Growth"
+        "growth": "Growth",
+        "e1rm": "≈1RM {value} {unit}"
       }
+    },
+    "strength": {
+      "title": "Strength (estimated 1RM)",
+      "locked": "1RM chart and working weights are in Premium",
+      "empty": "No sets in the last {weeks} weeks to estimate a 1RM from (up to 12 reps).",
+      "exercise": "Exercise",
+      "value": "≈{value} {unit}",
+      "change": "{change} {unit} in {weeks} weeks",
+      "e1rm": "≈1RM",
+      "onePoint": "Only one workout with this exercise so far. The chart appears after the next one.",
+      "working": "Working weights from ≈{value} {unit}",
+      "note": "Estimated with the Epley formula from the best set of each workout. Accurate up to about 10 reps."
     }
   },
   "settings": {
@@ -491,6 +504,22 @@
       "notifications": {
         "title": "Notifications",
         "text": "Manage your app notifications and reminders."
+      },
+      "data": {
+        "title": "My data",
+        "text": "Export workout history",
+        "intro": "All workouts in one CSV file: date, workout, exercise, set, weight, reps and ≈1RM. Opens in Google Sheets, Numbers and Excel.",
+        "period": "Period",
+        "periods": {
+          "all": "All time",
+          "365-days": "Year",
+          "90-days": "3 months"
+        },
+        "download": "Download CSV",
+        "preparing": "Preparing the file…",
+        "done": "{count, plural, one {# workout} other {# workouts}} in the file",
+        "empty": "No workouts in this period.",
+        "failed": "Couldn't prepare the file. Check your connection and try again."
       }
     }
   },
@@ -707,8 +736,6 @@
       "exercise": {
         "reps": "Reps",
         "weight": "Weight",
-        "repsRecord": "Record reps",
-        "weightRecord": "Record weight",
         "remove": "Remove",
         "addSet": "Set",
         "removeSet": "Set",
@@ -717,7 +744,10 @@
         "increaseWeight": "Increase weight",
         "decreaseReps": "Decrease reps",
         "increaseReps": "Increase reps",
-        "completeSet": "Complete set"
+        "completeSet": "Complete set",
+        "record": "Record",
+        "e1rm": "≈1RM",
+        "percentOfMax": "{percent}% of 1RM"
       },
       "search": {
         "placeholder": "Choose or input name",
@@ -770,6 +800,10 @@
       "seconds": "{n}s",
       "minutes": "{n} min",
       "start": "Rest {time}"
+    },
+    "e1rmRecord": {
+      "title": "New 1RM record",
+      "text": "{exercise} · {weight} × {reps} ≈ {value} {unit} (+{gain})"
     }
   },
   "measurements": {

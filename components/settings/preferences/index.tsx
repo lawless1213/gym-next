@@ -4,8 +4,9 @@ import { useTranslations } from "next-intl";
 import SettingsSection from "../SettingsSection";
 import Appearance from "./contents/Appearance";
 import UserPreferences from "./contents/UserPreferences";
-import { IconSparkles, IconSettingsSpark, IconBell } from "@tabler/icons-react";
+import { IconSparkles, IconSettingsSpark, IconBell, IconDatabaseExport } from "@tabler/icons-react";
 import Notifications from "./contents/Notifications";
+import ExportHistory from "./contents/ExportHistory";
 
 export default function Profile() {
   const t = useTranslations("settings.preferences");
@@ -31,6 +32,13 @@ export default function Profile() {
       icon: IconBell,
       text: t("notifications.text"),
       content: <Notifications />,
+    },
+    {
+      id: "data",
+      label: t("data.title"),
+      icon: IconDatabaseExport,
+      text: t("data.text"),
+      content: <ExportHistory />,
     },
   ];
 
