@@ -9,6 +9,8 @@ export interface PersonalRecord {
   weight: number;
   prevWeight?: number;
   exerciseId: string;
+  /** Best one-rep max estimate ever (lib/domain/oneRepMax.ts); missing on records saved before it existed. */
+  e1rm?: number;
 }
 
 export type RecordsMap = Record<string, PersonalRecord>;

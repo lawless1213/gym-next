@@ -3,16 +3,9 @@
 import { useState } from "react";
 import { WorkoutExercise, WorkoutSet, PersonalRecord } from "@/types";
 import { cn } from "@/lib/utils";
-import {
-  IconBarbell,
-  IconCheck,
-  IconChevronDown,
-  IconChevronUp,
-  IconMinus,
-  IconPlus,
-  IconTrophy,
-} from "@tabler/icons-react";
+import { IconBarbell, IconChevronDown, IconChevronUp, IconMinus, IconPlus } from "@tabler/icons-react";
 import { SetInput } from "./SetInput";
+import { RecordSummary } from "./RecordSummary";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/shared/Button";
 import { getLocalizedText, type Locale } from "@/types/common";
@@ -98,31 +91,7 @@ export function ExerciseCard({
         <div className="mt-3 flex flex-col gap-2">
           {record && (
             <>
-              <div className="flex items-center gap-2 rounded-xl bg-secondary p-3">
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-bold text-muted-foreground">
-                  <IconTrophy className="h-5 w-5 text-primary" />
-                </div>
-                <div className="flex flex-1 flex-col gap-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-medium text-muted-foreground uppercase">{t("weightRecord")}</span>
-                  </div>
-                  <div className="sm:w16 flex h-8 w-10 items-center justify-center rounded-lg bg-background text-center text-sm font-semibold text-foreground ring-1 ring-border">
-                    {record?.weight}
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col gap-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-medium text-muted-foreground uppercase">{t("repsRecord")}</span>
-                  </div>
-                  <div className="sm:w16 flex h-8 w-10 items-center justify-center rounded-lg bg-background text-center text-sm font-semibold text-foreground ring-1 ring-border">
-                    {record?.reps}
-                  </div>
-                </div>
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
-                  <IconCheck className="h-5 w-5 text-primary" />
-                </div>
-              </div>
-
+              <RecordSummary record={record} />
               <div className="my-2 border border-b border-dashed border-muted-foreground/40"></div>
             </>
           )}

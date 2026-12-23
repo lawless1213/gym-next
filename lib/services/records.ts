@@ -2,6 +2,7 @@ import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/config/firebaseConfig";
 import { RecordsMap } from "@/types";
 import { Period } from "@/types";
+import { toEpoch } from "@/lib/domain/oneRepMax";
 
 export async function getUserRecords(
   userId: string,
@@ -33,11 +34,13 @@ export async function getUserRecords(
 
   for (const [exerciseId, record] of Object.entries(records)) {
     const matchesExercise = exerciseIds ? exerciseIds.includes(exerciseId) : true;
-    const matchesPeriod = startDate ? record.date.toDate() >= startDate : true;
+    // A just-written record has date null until its serverTimestamp is confirmed: count it as now.
+    const recordedAt = toEpoch(record.date) ?? Date.now();
+    const matchesPeriod = startDate ? recordedAt >= startDate.getTime() : true;
     if (matchesExercise && matchesPeriod) {
       filteredRecords[exerciseId] = {
         ...record,
-        date: record.date.toMillis() as unknown as typeof record.date,
+        date: recordedAt as unknown as typeof record.date,
       };
     }
   }

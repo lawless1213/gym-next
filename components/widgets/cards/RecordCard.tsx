@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import type { Locale } from "@/types/common";
+import { recordE1rm, toEpoch } from "@/lib/domain/oneRepMax";
 
 export default function RecordCard({ record }: { record: PersonalRecord }) {
   const { params } = useUserPreferences();
@@ -17,9 +18,14 @@ export default function RecordCard({ record }: { record: PersonalRecord }) {
   const [isOpen, setIsOpen] = useState(false);
   const { exerciseName, date, weight, reps, prevWeight, prevReps } = record;
   const gain = prevWeight ? weight - prevWeight : null;
+  // `date` is a Timestamp from Firestore, but a plain { seconds } object after the persisted query cache, and null
+  // while a just-written serverTimestamp is pending: read it defensively.
   // Lazy initial state keeps render pure (Date.now is read once, on mount).
-  const [isNew] = useState(() => Date.now() - date.toDate().getTime() < 7 * 24 * 60 * 60 * 1000);
+  const [now] = useState(() => Date.now());
+  const recordedAt = toEpoch(date) ?? now;
+  const isNew = now - recordedAt < 7 * 24 * 60 * 60 * 1000;
   const title = getLocalizedText(exerciseName, locale as Locale);
+  const e1rm = recordE1rm(record);
 
   return (
     <div
@@ -41,11 +47,16 @@ export default function RecordCard({ record }: { record: PersonalRecord }) {
           </div>
 
           <span className="text-xs text-muted-foreground">
-            {date.toDate().toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric" })}
+            {new Date(recordedAt).toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric" })}
           </span>
         </div>
-        <span className="shrink-0 text-xl font-bold text-primary tabular-nums">
-          {weight + tMeasurement(params.weight)}
+        <span className="flex shrink-0 flex-col items-end">
+          <span className="text-xl font-bold text-primary tabular-nums">{weight + tMeasurement(params.weight)}</span>
+          {e1rm !== null && (
+            <span className="text-[11px] text-muted-foreground tabular-nums">
+              {t("e1rm", { value: e1rm, unit: tMeasurement(params.weight) })}
+            </span>
+          )}
         </span>
       </div>
 
